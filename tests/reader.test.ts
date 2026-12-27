@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import type {PDFDocumentProxy} from 'pdfjs-dist/legacy/build/pdf.mjs'
-import {Volume,decodePayload,VolumeError,type FileInput,type Job} from '../src/reader/volume'
+import {Volume,deferOpen,decodePayload,VolumeError,type FileInput,type Job} from '../src/reader/volume'
 import {adjustZoom,contents,keyPage,norm,pageAt,pageWidth,placeAt,toCourse} from '../src/reader/navigation'
 import {highlights,scan,hit} from '../src/reader/paint'
 import {book} from '../src/site'
@@ -156,4 +156,48 @@ test('full text scan caches good pages, reports exceptions and respects AbortSig
   const stop=new AbortController()
   await scan(pdf,'CFS',stop.signal,(p,h)=>{assert.equal(p,25);assert.equal(h.length,12);stop.abort()})
   assert.equal(visited,28)
+})
+
+test('opening the index without a PDF leaves the decoder unloaded',async()=>{
+  let loads=0
+  const v=new Volume<{numPages:number}>((bytes,crash)=>deferOpen(async()=>{
+    loads++
+    throw Error('offline')
+  },bytes,crash),()=>null)
+  const leave=v.mount()
+  await turn()
+  assert.equal(v.snapshot().checked,true)
+  assert.equal(loads,0)
+  await v.attach(file())
+  assert.equal(loads,1)
+  assert.match(v.snapshot().error,/离线版/)
+  assert.equal(v.snapshot().opening,false)
+  leave()
+})
+test('cancelling a decoder download never starts a worker later',async()=>{
+  let finish!:()=>void
+  let opens=0
+  const wait=new Promise<void>(done=>{finish=done})
+  const job=deferOpen(async()=>{
+    await wait
+    return ()=>{opens++;return {ready:Promise.resolve({numPages:book.count}),dispose(){}}}
+  },new Uint8Array(9),()=>{})
+  job.dispose()
+  assert.equal(await job.ready,null)
+  finish()
+  await turn()
+  await turn()
+  assert.equal(opens,0)
+})
+test('a late dispose releases the decoded worker exactly once',async()=>{
+  let disposed=0
+  const bytes=new Uint8Array([12,34])
+  const job=deferOpen(async()=>data=>{
+    assert.equal(data,bytes)
+    return {ready:Promise.resolve(book.count),dispose:()=>{disposed++}}
+  },bytes,()=>{})
+  assert.equal(await job.ready,book.count)
+  job.dispose()
+  job.dispose()
+  assert.equal(disposed,1)
 })

@@ -1,5 +1,5 @@
 import {useId,useState} from 'react'
-import {LayoutGroup,motion} from 'motion/react'
+import {LayoutGroup,MotionConfig,motion} from 'motion/react'
 import {ArrowDown,ArrowRight,Check,Plus} from 'lucide-react'
 import {depth,ringStep,slot,startRing,type Flight,type RingOp} from './uring'
 import {Caption,Limits,Stage,useQuiet,win} from './shared'
@@ -38,7 +38,7 @@ export default function AsyncIO(){
   const full=s.tail-s.cHead>=depth
   return <>
     <Stage name="io_uring · 双环队列" reset={()=>set(startRing())}>
-      <LayoutGroup id={group}>
+      <MotionConfig reducedMotion="user"><LayoutGroup id={group}>
         <div className="wb-panel ur-board">
           <Strip name="提交队列" head={s.head} tail={s.tail} jobs={s.queue}/>
           <div className="ur-actions">
@@ -52,7 +52,7 @@ export default function AsyncIO(){
             <button className="kl-btn small" disabled={!s.ready.length} onClick={()=>act({op:'consume'})}>取回一项<ArrowRight size={17}/></button>
           </div>
         </div>
-      </LayoutGroup>
+      </LayoutGroup></MotionConfig>
       <Caption key={s.message}><b>{s.action}　</b>{s.message}</Caption>
     </Stage>
     <div className="modern-guide">

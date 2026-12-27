@@ -51,8 +51,8 @@ npm run preview
 ```
 
 - `npm test` 验证模型、任务、目录、题库、检索、备份及阅读器逻辑。`npm run test:visuals` 对全部演示和主要页面执行服务端渲染检查。
-- `npm run build` 输出 `dist/`、单文件 `dist/offline.html`、示例包 `dist/kernel-examples.zip` 及第三方声明。`npm run check:release` 比对 Git 索引、课程导航、示例与发布文件。请在干净的 Git 检出目录运行，或先把准备发布的源文件加入暂存区。
-- 修改章节或源码指向后，执行 `npm run outline` 生成课程清单。若有[相应的上游源码包](https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz)，解包后可用 `npm run check:tree -- /path/to/linux-7.4` 独立核对入口和精读行号。
+- `npm run build` 输出 `dist/`、单文件 `dist/offline.html`、示例包 `dist/kernel-examples.zip` 及第三方声明。`npm run check:release` 比对 Git 索引、课程导航、示例与发布文件，检查直达链接加载哪些模块及首屏大小。请在干净的 Git 检出目录运行，或先把准备发布的源文件加入暂存区。
+- 修改章节或源码指向后，执行 `npm run outline` 同步更新课程清单和轻量目录索引。若有[相应的上游源码包](https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz)，解包后可用 `npm run check:tree -- /path/to/linux-7.4` 独立核对入口和精读行号。
 - 部署使用相对资源路径和哈希路由。`main` 留存源码，GitHub Pages 只发布 `gh-pages` 根目录中的 `dist/` 内容。
 
 [资料来源与模型说明](./SOURCES.md) · [第三方声明](./THIRD_PARTY_NOTICES.txt) · 项目作者 [George · @zfw3842415](https://github.com/zfw3842415)

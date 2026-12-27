@@ -2,6 +2,7 @@ import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
+import {gzipSync} from 'node:zlib'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const checks=[
@@ -59,6 +60,22 @@ for(const file of ['index.html','offline.html']){
     const refs=Array.from(body.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g),m=>m[1])
     if(refs.length<2)throw Error('Expected relative CSS and JS URLs')
     for(const asset of refs)if(!output.includes(asset))throw Error('Missing asset '+asset)
+    const hints=body.match(/const files=(\[[^\]]+\]),pages=(\{[^}]+\}),seen=new Set\(\)/)
+    if(!hints||!body.includes('id="kernel-start-late"'))throw Error('The direct link bootstrap is missing')
+    const files=JSON.parse(hints[1]),pages=JSON.parse(hints[2])
+    for(const name of ['book','lesson','course','review','practice','lab','me','versions','source']){
+      if(!pages[name]?.length)throw Error('Missing initial chunk for '+name)
+      for(const n of pages[name]){
+        if(!output.includes(files[n]))throw Error('Missing preload for '+name)
+        if(/^assets\/(decoder|pdf|motion)-/.test(files[n]))throw Error('Decoder or animation on the critical path')
+      }
+    }
+    const zipped=asset=>gzipSync(readFileSync(resolve(dist,asset))).length
+    const extra=name=>pages[name].reduce((n,i)=>n+zipped(files[i]),0)
+    const startup=refs.reduce((n,file)=>n+zipped(file),zipped('index.html'))
+    console.log('Gzipped HTML, JS and CSS: '+startup+' B, additional modules for the catalog: '+extra('course')+' B and reader UI: '+extra('book')+' B.')
+    if(startup>305000||extra('course')>45000||extra('book')>45000)throw Error('Check the initial module graph, defer full lessons and PDF decoding')
+    if(output.filter(asset=>asset.endsWith('.woff2')).reduce((n,file)=>n+statSync(resolve(dist,file)).size,0)>95000)throw Error('Unexpected font weight or width tables')
   }
 }
 console.log('Checked '+index.length+' source files and '+output.length+' static release files.')

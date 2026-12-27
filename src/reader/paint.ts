@@ -1,4 +1,4 @@
-import {AnnotationMode,type PDFDocumentProxy,type PDFPageProxy,type RenderTask} from 'pdfjs-dist/legacy/build/pdf.mjs'
+import type {PDFDocumentProxy,PDFPageProxy,RenderTask} from 'pdfjs-dist/legacy/build/pdf.mjs'
 import {norm} from './navigation'
 type TextRun={value:string;x:number;y:number;width:number;height:number}
 export type PageBody={chunks:TextRun[];plain:string}
@@ -59,6 +59,8 @@ export function paintPage(pdf:PDFDocumentProxy,n:number,canvas:HTMLCanvasElement
   let cancelled=false
   let task:RenderTask|undefined
   const draw=async()=>{
+    const {AnnotationMode}=await import('pdfjs-dist/legacy/build/pdf.mjs')
+    if(cancelled)return
     const page=await pdf.getPage(n)
     try{
       if(cancelled)return

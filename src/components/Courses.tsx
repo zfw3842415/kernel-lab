@@ -5,7 +5,7 @@ import type {Chapter} from '../model'
 import {relatedLab} from '../labs'
 import {useStudy} from '../store'
 import {notes} from '../chapterNotes'
-import {byId,questions} from '../content'
+import {previews} from '../content/previews'
 import {Choice} from './Inputs'
 import {Heading,Row} from './Shared'
 import '../styles/course.css'
@@ -13,7 +13,7 @@ export const chapterOptions=chapters.map(c=>[c.id,chapterLabel(c.id)+' · '+c.na
 export function Entries({c}:{c:Chapter}){
   const {done,stars}=useStudy()
   return <div className="kl-entries">{c.units.map(u=>
-    <Row key={u.id} u={u} done={done.includes(u.id)} label={byId.get(u.id)?.title} side={<>
+    <Row key={u.id} u={u} done={done.includes(u.id)} label={previews[u.id][0]} side={<>
       {stars.includes(u.id)&&<Star size={17} fill="var(--amber)" color="var(--amber)" aria-label="已收藏"/>}
       <span className="kl-row-side">{estimate(u)} 分钟</span>
     </>}/>
@@ -69,8 +69,8 @@ export function ChapterPage({c,review=false}:{c:Chapter;review?:boolean}){
   const missed=c.units.filter(u=>!done.includes(u.id))
   const firstUnfinished=missed[0]??c.units[0]
   const {lab,id:goal}=relatedLab(firstUnfinished.id)
-  const bank=questions.filter(it=>it.unit.split('.')[0]===c.id)
-  const right=bank.filter(it=>answers[it.id]?.correct).length
+  const bank=c.units.flatMap(u=>previews[u.id][1])
+  const right=bank.filter(id=>answers[id]?.correct).length
   const next=chapters[chapters.indexOf(c)+1]
   const g=group(c.id)
   const nextChapter=next?chapterLabel(next.id)+' · '+next.name:'完成回顾，查看学习记录'

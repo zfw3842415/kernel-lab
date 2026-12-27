@@ -6,6 +6,34 @@ export class VolumeError extends Error {}
 
 export type FileInput = Pick<File, 'name' | 'size' | 'arrayBuffer'>
 export type Job<T> = { ready: Promise<T | null>; dispose: () => void }
+type Open<T> = (data:Uint8Array, crash:()=>void) => Job<T>
+
+// A late decoder download must never start a Worker for a deselected document.
+// Cancelling also settles Volume.attach immediately, even if the network hangs.
+export function deferOpen<T>(load:()=>Promise<Open<T>>,data:Uint8Array,crash:()=>void): Job<T> {
+  let active:Job<T> | undefined
+  let release!:()=>void
+  let bytes:Uint8Array | undefined=data
+  const abort=new Promise<null>(done=>{release=()=>done(null)})
+  const work=load().then(open=>{
+    if(!bytes)return null
+    active=open(bytes,crash)
+    return active.ready
+  },()=>{
+    throw new VolumeError('阅读器组件未加载成功。请检查网络，刷新后再选书，或使用课程离线版。')
+  })
+  return {
+    ready:Promise.race([work,abort]),
+    dispose(){
+      if(!bytes)return
+      bytes=undefined
+      release()
+      active?.dispose()
+      active=undefined
+    },
+  }
+}
+
 export type Snapshot<T> = {
   pdf: T | null
   origin: 'file' | 'embedded' | null
@@ -80,7 +108,7 @@ export class Volume<T extends { numPages: number }> {
   private listeners = new Set<() => void>()
 
   constructor(
-    private open: (bytes: Uint8Array, crash: () => void) => Job<T>,
+    private open: Open<T>,
     private embedded: () => string | null,
   ) {}
 

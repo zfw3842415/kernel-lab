@@ -1,6 +1,5 @@
 import {lazy,Component,Suspense,useEffect,useLayoutEffect,useState,type ReactNode} from 'react'
 import {Toaster} from 'sonner'
-import {MotionConfig} from 'motion/react'
 import {TooltipProvider} from './components/ui/tooltip'
 import {Header} from './components/Header'
 import {Footer,Wait} from './components/Shared'
@@ -59,6 +58,7 @@ export function App(){
   const [route='',id='',sub='']=parts
   const pageKey=route==='book'?'book':route+'/'+id+(route==='course'?'/'+sub:'')
   useLayoutEffect(()=>{
+    window.dispatchEvent(new Event('kernel-ready'))
     const hash=()=>set(parse())
     addEventListener('hashchange',hash)
     return()=>removeEventListener('hashchange',hash)
@@ -70,15 +70,13 @@ export function App(){
     window.scrollTo({top:0,behavior:'instant'})
   },[pageKey,route,id])
   return <TooltipProvider delayDuration={420}>
-    <MotionConfig reducedMotion="user">
-      <Header route={route}/>
-      <div className="kl-page">
-        <div className="kl-route" id="main-content" tabIndex={-1} key={pageKey}>
-          <Boundary><Suspense fallback={<Loading/>}><Page parts={parts}/></Suspense></Boundary>
-        </div>
-        {route!=='book'&&<Footer/>}
+    <Header route={route}/>
+    <div className="kl-page">
+      <div className="kl-route" id="main-content" tabIndex={-1} key={pageKey}>
+        <Boundary><Suspense fallback={<Loading/>}><Page parts={parts}/></Suspense></Boundary>
       </div>
-      <Toaster position="bottom-center" offset={24} mobileOffset={{bottom:88}} duration={2600} closeButton toastOptions={{style:{background:'var(--ink)',color:'var(--paper)',border:0,fontFamily:'var(--ui)',fontSize:'14px',borderRadius:14}}}/>
-    </MotionConfig>
+      {route!=='book'&&<Footer/>}
+    </div>
+    <Toaster position="bottom-center" offset={24} mobileOffset={{bottom:88}} duration={2600} closeButton toastOptions={{style:{background:'var(--ink)',color:'var(--paper)',border:0,fontFamily:'var(--ui)',fontSize:'14px',borderRadius:14}}}/>
   </TooltipProvider>
 }

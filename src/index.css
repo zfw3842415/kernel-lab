@@ -3,7 +3,7 @@
 @import "./styles/base.css";
 @import "./styles/inputs.css";
 @source "./components/ui/*.tsx";
-@font-face{font-family:"Roboto Flex";font-style:normal;font-weight:100 1000;src:url('@fontsource-variable/roboto-flex/files/roboto-flex-latin-standard-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:"Roboto Flex";font-style:normal;font-weight:100 1000;src:url('@fontsource-variable/roboto-flex/files/roboto-flex-latin-wght-normal.woff2') format('woff2');font-display:swap}
 @font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-display:swap}
 @custom-variant dark (&:is(.dark *));
 @theme inline {
