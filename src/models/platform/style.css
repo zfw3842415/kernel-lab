@@ -1,0 +1,93 @@
+/* The diagram is the only bounded surface. Controls and the live explanation
+   stay outside it, so fresh input never moves to another panel on resize. */
+.pl-lab{container:pl-lab/inline-size;display:grid;min-inline-size:0;grid-template-columns:minmax(0,1fr);gap:16px;color:var(--ink);font:460 15px/1.55 var(--ui);font-variant-numeric:tabular-nums}
+.pl-lab [data-tone=plain]{--tone:var(--muted);--soft:var(--low)}
+.pl-lab :where(article,div,section){min-width:0}
+.pl-lab :where(p,figure){margin:0}
+.pl-lab :where(code,b,strong,small){overflow-wrap:anywhere}
+.pl-lab :where(code){font-size:.94em}
+.pl-lab :where(button){touch-action:manipulation}
+.pl-invite,.pl-label,.pl-row,.pl-actions,.pl-outcome{display:flex;align-items:center;gap:10px}
+.pl-invite,.pl-label{justify-content:space-between}
+.pl-invite>p{font-size:16px;line-height:1.55;font-weight:565;text-wrap:pretty}
+.pl-invite .pl-reset{color:var(--muted);padding-inline:12px;font-size:14px;min-height:44px;gap:6px}
+.pl-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.pl-tools>:where(.kl-segments,.kl-scale,.kl-choice,.pl-control,.pl-actions){flex:1 1 225px}
+.pl-tools :where(.kl-choice,.pl-control){max-width:100%}
+.pl-lab :where(.kl-choice,.kl-scale,.kl-segments){min-width:0}
+.pl-lab .kl-scale output{flex-shrink:0}
+.pl-lab .kl-segments>button{min-height:46px;padding-inline:12px}
+.pl-actions{gap:8px;justify-content:center;flex-wrap:wrap}
+.pl-actions>button{white-space:normal;min-height:48px}
+.pl-control{display:grid;gap:5px;color:var(--muted);font-size:13px}
+.pl-control>input{background:var(--paper);border-radius:14px;color:var(--ink);border:1px solid var(--outline);padding:9px 15px;min-height:46px;font:550 16px var(--mono)}
+.pl-board{display:grid;grid-auto-columns:minmax(0,1fr);align-content:center;gap:14px;background-color:var(--surface);background-image:radial-gradient(color-mix(in srgb,var(--outline) 24%,transparent) .8px,transparent .9px);background-position:center center;background-size:17px 17px;padding:clamp(14px,3.4cqi,34px);border-radius:28px;isolation:isolate;line-height:1.43}
+.pl-label{font-weight:540;color:var(--body);font-size:14px;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pl-label>strong{font-weight:620;color:var(--ink)}
+.pl-label>span{overflow-wrap:anywhere}
+.pl-row{justify-content:center;flex-wrap:wrap}
+.pl-lab .pl-links{flex-wrap:nowrap;gap:clamp(3px,1cqi,12px)}
+.pl-rail{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+.pl-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+.pl-narrow{width:min(100%,560px);margin-inline:auto}
+.pl-link{color:var(--tone);animation:pl-travel .54s var(--ease) both}
+.pl-link.pl-down{justify-self:center;animation-name:pl-fall}
+.pl-token,.pl-slot,.pl-badge{color:var(--tone);background:var(--soft);border-radius:14px;transition:color .26s,background-color .26s,border-radius .26s var(--spring),opacity .26s}
+.pl-token,.pl-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;min-height:52px;min-width:0;padding:10px 13px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.pl-slot{min-height:48px;border:1px solid transparent;position:relative;padding:6px 2px;font-size:15px;font-weight:600}
+.pl-slot:enabled:active{transform:scale(.97)}
+.pl-slot:enabled:hover{border-color:var(--tone)}
+.pl-slot[aria-pressed=true]{background:var(--tone);color:var(--paper);border-color:transparent}
+.pl-lab .pl-slot[aria-pressed=true][data-tone=blue]{color:var(--on-blue)}
+.pl-token>b{font-weight:620}
+.pl-board :where(small,.pl-small){display:block;font-size:13px;font-weight:475;line-height:1.4}
+.pl-board .pl-note{font-size:13px;color:var(--muted);text-align:center;text-wrap:pretty}
+.pl-board .pl-rule{border-block-start:1px solid var(--line);padding-block-start:14px}
+.pl-board .pl-round{border-radius:999px;padding-inline:16px}
+.pl-board .pl-diamond{border-radius:5px 23px 5px 23px}
+.pl-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:5px 11px;font-size:13px;font-weight:580;border-radius:999px}
+.pl-strip{display:grid;gap:clamp(3px,.72cqi,8px);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.pl-strip>.pl-token{padding:8px 3px}
+.pl-strip.pl-compact{gap:3px}
+.pl-compact>:where(.pl-token,.pl-slot){font:580 clamp(12px,2.4cqi,16px)/1.4 var(--mono);min-height:42px;border-radius:8px;padding:6px 0}
+.pl-strip.pl-compact small{font-size:12px;font-family:var(--ui);line-height:1.4}
+.pl-strip.pl-compact>button.pl-slot{min-height:48px}
+.pl-outcome{align-items:flex-start;color:var(--body);line-height:1.62;gap:9px;text-wrap:pretty}
+.pl-outcome>svg{color:var(--tone);margin-top:2px}
+.pl-outcome strong{font-weight:630;color:var(--tone)}
+.pl-values{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center}
+.pl-values>div{flex:1 1 auto;text-align:center}
+.pl-values small{color:var(--muted)}
+.pl-values b{color:var(--tone);display:block;font-size:clamp(19px,3.5cqi,29px);font-weight:580;letter-spacing:-.025em}
+.pl-pop{animation:pl-appear .46s var(--spring) backwards}
+.pl-trace{stroke-dasharray:1;animation:pl-draw .6s var(--ease) backwards}
+.pl-board svg[viewBox]{max-inline-size:100%}
+@keyframes pl-travel{from{opacity:0;transform:translateX(-10px)}45%{transform:translateX(4px)}}
+@keyframes pl-fall{from{opacity:0;transform:translateY(-10px)}45%{transform:translateY(3px)}}
+@keyframes pl-appear{from{opacity:.2;transform:translateY(8px) scale(.94)}}
+@keyframes pl-draw{from{stroke-dashoffset:1}}
+@container pl-lab (max-width:540px){
+  .pl-board{padding:18px 14px;border-radius:22px;gap:12px}
+  .pl-split{grid-template-columns:minmax(0,1fr);gap:18px}
+  .pl-invite{align-items:flex-start;gap:6px}
+  .pl-invite>p{font-size:15px}
+  .pl-invite .pl-reset{padding-inline:8px;min-height:40px}
+  .pl-tools{gap:11px}
+  .pl-label{font-size:13px;gap:4px 8px}
+  .pl-token{font-size:14px;padding-inline:8px}
+  .pl-board .pl-round{padding-inline:10px}
+  .pl-board :where(small,.pl-small){font-size:12.5px}
+  .pl-values{gap:10px}
+  .pl-lab .kl-segments>button{padding-inline:9px}
+}
+@container pl-lab (max-width:340px){
+  .pl-board{padding:16px 10px}
+  .pl-links>.pl-link{width:15px}
+  .pl-lab :where(.mdl-action,.mdl-tonal){padding-inline:13px}
+  .pl-actions{gap:6px}
+  .pl-board .pl-label>strong{max-width:100%}
+}
+html.reduce .pl-lab *,html.reduce .pl-lab *::before,html.reduce .pl-lab *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  .pl-lab *,.pl-lab *::before,.pl-lab *::after{animation:none!important;transition:none!important}
+}

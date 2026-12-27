@@ -1,0 +1,41 @@
+.addr-actions,.addr-inputs,.addr-tables{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px}
+.addr-actions>label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:530;color:var(--muted)}
+.addr-actions>label input{font:520 15px/1 var(--mono);min-height:46px;padding:10px 13px;border:1px solid var(--outline);color:var(--ink);background:var(--paper);border-radius:14px}
+.addr-actions input[aria-invalid=true]{border-color:var(--red)}
+.addr-panel{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.addr-error{color:var(--red);font-size:15px}
+.addr-bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.33fr);gap:8px}
+.addr-bits>div{background:var(--soft);color:var(--tone);border-radius:14px;padding:9px}
+.addr-bits>div>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.addr-bits b{font-size:19px;font-weight:590}.addr-bits small{font-size:13px;font-weight:540}
+.bit-strip{display:flex;gap:1px;margin-top:7px;font:530 clamp(10px,1.7cqi,13.5px)/1.5 var(--mono)}
+.bit-strip i{flex:1;text-align:center;font-style:normal;min-width:0;transition:background .27s,color .23s;border-radius:3px}
+.bit-strip i[data-bit="1"]{background:var(--tone);color:var(--paper)}
+.addr-inputs{align-items:stretch;gap:14px 26px}.addr-inputs .kl-segments{flex-wrap:nowrap}
+.addr-inputs .kl-segments>button{padding-inline:10px}
+.addr-tlb,.addr-output,.addr-path,.addr-tables>div>div{display:flex;align-items:center;gap:11px;justify-content:center}
+.addr-tlb,.addr-output{background:var(--paper);padding:12px 17px;border-radius:16px;flex-wrap:wrap;font-size:14px}
+.addr-tlb{gap:6px;justify-content:flex-start}.addr-tlb b{margin-right:10px;font-weight:550}
+.addr-tlb code,.addr-tlb span{padding:5px 9px;line-height:1.4;font-size:12px;color:var(--muted);background:var(--surface);border-radius:7px}
+.addr-tlb code[data-active=true]{background:var(--green-soft);color:var(--green)}
+.addr-path{gap:clamp(12px,4.4cqi,38px);margin:18px auto;position:relative}
+.addr-path::before{content:'';height:2px;background:var(--outline);position:absolute;inset:auto 9%}
+.addr-path>div{position:relative;width:18%;max-width:115px;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:0 10px;background:var(--low);font:480 13px/1.62 var(--mono);padding:10px 5px;border-radius:17px;color:var(--body)}
+.addr-path[data-active=true] div{animation:addr-pulse .85s var(--ease) both}
+.addr-path b,.addr-tables b{font-weight:560}
+@keyframes addr-pulse{0%,100%{transform:scale(1)}36%{transform:scale(1.07);background:var(--blue-soft);color:var(--blue)}}
+.addr-tables>div{padding:15px;background:var(--paper);text-align:center;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:18px;transition:background .27s}
+.addr-tables>div[data-active=true]{background:var(--soft);color:var(--tone);border-color:transparent}
+.addr-tables>div>svg{margin:6px auto;animation:addr-reveal .58s .31s var(--ease) both}
+.addr-tables strong,.addr-tables small{display:block}.addr-tables strong{font:560 clamp(14px,2.6cqi,21px)/1.58 var(--mono);animation:addr-reveal .56s .42s var(--ease) both}
+.addr-tables small{font-size:13px;margin-top:3px}.addr-output{margin-top:14px;flex-wrap:wrap;gap:4px 10px}
+.addr-output b{color:var(--blue);font:560 16px var(--mono)}
+@keyframes addr-reveal{from{opacity:.34;transform:translateY(-5px)}}
+@container wb (max-width:730px){.addr-bits{grid-template-columns:repeat(2,minmax(0,1fr))}.addr-bits>div:last-child{grid-column:1/-1}.bit-strip{font-size:12px}.addr-inputs{grid-template-columns:minmax(0,1fr);gap:8px}}
+@container wb (max-width:490px){
+ .addr-actions{grid-template-columns:minmax(0,1fr)}.addr-tables{gap:6px}
+ .addr-tables>div{padding:11px 6px}.addr-tables small{font-size:12px}.addr-path>div{font-size:12px;flex-direction:column}.addr-bits b{font-size:15px}.addr-bits>div{padding:8px}.addr-bits small{font-size:12px}
+ .addr-panel{padding:11px;gap:12px}.addr-bits{gap:5px}.bit-strip{font-size:11px}.addr-inputs .kl-segments button{font-size:13px}
+}
+
+.addr-shortcut{border-radius:20px;background:var(--green-soft);color:var(--green);padding:12px 17px;margin:18px 0;animation:kl-enter .4s var(--ease);text-align:center;font-size:14px;font-weight:560}

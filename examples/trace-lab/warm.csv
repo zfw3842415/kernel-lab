@@ -1,0 +1,7 @@
+lane,start_us,end_us,kind,name
+sys,0,2,call,进入 read
+cpu,0,18,cpu,CPU 处理读请求
+task,0,18,run,运行
+sys,2,7,call,页缓存命中
+sys,7,16,copy,拷贝到用户空间
+sys,16,18,exit,read 返回

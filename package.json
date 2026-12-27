@@ -1,0 +1,48 @@
+{
+  "name": "kernel-lab",
+  "version": "1.0.0",
+  "private": true,
+  "author": "George (https://github.com/zfw3842415)",
+  "homepage": "https://zfw3842415.github.io/kernel-lab/",
+  "repository": "github:zfw3842415/kernel-lab",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && vite build --mode offline && tsx scripts/shell.tsx && tsx scripts/samples.ts && node scripts/offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:release": "tsx scripts/outline.ts --check && tsx scripts/samples.ts --check && node scripts/check-release.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:visuals": "tsx scripts/verify-visuals.tsx",
+    "check:tree": "tsx scripts/check-tree.ts",
+    "outline": "tsx scripts/outline.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/roboto-flex": "^5.2.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "embla-carousel": "8.6.0",
+    "embla-carousel-react": "8.6.0",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.23.26",
+    "pdfjs-dist": "^5.7.284",
+    "radix-ui": "^1.4.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.4.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.1.18",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

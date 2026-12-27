@@ -1,0 +1,13 @@
+lane,start_us,end_us,kind,name
+sys,0,10,call,查找与提交
+cpu,0,12,cpu,读线程执行
+task,0,12,run,运行
+io,10,180,request,设备请求
+sys,10,214,call,系统调用尚未返回
+task,12,180,block,阻塞等待读取
+cpu,12,214,other,其他工作
+task,180,214,ready,就绪，等待 CPU
+task,214,230,run,继续运行
+cpu,214,230,cpu,读线程恢复执行
+sys,214,228,copy,复制结果
+sys,228,230,exit,read 返回

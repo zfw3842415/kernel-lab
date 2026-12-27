@@ -1,0 +1,45 @@
+.tcp-ends,.tcp-ends>div,.tcp-flight,.tcp-flight span,.tcp-window>div>div,.tcp-record button,.tcp-record button>div{display:flex;align-items:center;gap:8px}
+.tcp-ends{justify-content:space-between}.tcp-ends>div{color:var(--blue);font-size:16px;flex-wrap:wrap;gap:4px 8px}
+.tcp-ends>div:last-child{color:var(--green);justify-content:flex-end;flex-direction:row-reverse;text-align:right}
+.tcp-ends b{font-weight:600}.tcp-ends small{flex-basis:100%;font:540 13px/1.5 var(--mono);animation:kl-enter .38s var(--ease)}
+.tcp-flight{flex-direction:column;justify-content:center;min-height:103px;padding:6px 0 21px;position:relative;margin:6px 9px 17px;--packet:var(--blue)}
+.tcp-flight[data-side=server]{--packet:var(--green)}.tcp-flight[data-lost=true]{--packet:var(--red)}.tcp-flight[data-wait=true]{--packet:var(--amber)}
+.tcp-flight span{font:520 clamp(12px,2cqi,15px)/1.6 var(--mono);text-align:center;animation:kl-enter .32s var(--ease);color:var(--packet)}
+.tcp-flight>div{width:100%;height:3px;position:relative;border-radius:3px;background:var(--high);margin-top:11px}
+.tcp-flight>div::before,.tcp-flight>div::after{content:'';position:absolute;bottom:-16px;height:70px;width:2px;background:var(--line);border-radius:2px}
+.tcp-flight>div::after{right:0}
+.tcp-flight i{position:absolute;background:var(--packet);height:14px;width:clamp(22px,8%,42px);border-radius:6px;top:-6px;left:0;animation:tcp-arrives 1.03s cubic-bezier(.2,.04,.22,1) both}
+.tcp-flight i:after{content:'';position:absolute;inset:3px 5px auto;height:3px;background:var(--paper);opacity:.72;border-radius:3px}
+.tcp-flight[data-side=server] i{animation-name:tcp-back}
+.tcp-flight[data-lost=true] i{animation:tcp-drop 1.13s var(--ease) both}
+.tcp-flight>div>svg{position:absolute;top:-10px;color:var(--packet);right:-4px}
+.tcp-flight[data-side=server] svg{left:-4px;right:auto}
+.tcp-flight[data-lost=true] svg{left:50%;translate:-50% 0;background:var(--paper);animation:tcp-fail .9s var(--spring) .4s both}
+@keyframes tcp-arrives{0%{left:0;opacity:.6}85%{opacity:1}100%{left:100%;translate:-100% 0;opacity:0}}
+@keyframes tcp-back{0%{left:100%;translate:-100% 0}85%{opacity:1}100%{left:0;opacity:0}}
+@keyframes tcp-drop{0%{left:0}48%{left:50%;translate:-50% 0;opacity:1}100%{left:50%;translate:-50% 25px;rotate:15deg;opacity:0}}
+@keyframes tcp-fail{0%{scale:.2;opacity:0}55%{scale:1.32}100%{scale:1;opacity:1}}
+.tcp-main .wb-set h3{font-size:16px}.tcp-main .wb-set b{font:560 16px var(--mono);color:var(--green)}
+.tcp-window{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 19px}
+.tcp-window>div{text-align:center;font-size:13px;color:var(--muted);--fill:var(--low)}
+.tcp-window>div small{font:480 13px var(--mono);display:block;text-align:left}
+.tcp-window>div>div{margin:5px 0 6px;justify-content:center;background:var(--fill);height:50px;border-radius:13px;animation:kl-enter .36s var(--ease)}
+.tcp-window [data-part=lost]{--fill:var(--red-soft);color:var(--red)}
+.tcp-window [data-part=received]{--fill:var(--blue-soft);color:var(--blue)}
+.tcp-window [data-part=ack]{--fill:var(--green-soft);color:var(--green)}
+.tcp-record{margin-top:15px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.tcp-record button{--f:var(--blue);--b:var(--blue-soft);padding:10px 16px;gap:15px;border-radius:13px;color:var(--muted);font-size:14px;text-align:left;background:var(--surface);min-height:48px}
+.tcp-record [data-side=server]{--f:var(--green);--b:var(--green-soft)}
+.tcp-record [data-lost=true]{--f:var(--red);--b:var(--red-soft)}
+.tcp-record button[data-past=true]{color:var(--f)}.tcp-record button[aria-current=step],.tcp-record button:hover{background:var(--b);color:var(--f)}
+.tcp-record small{font-family:var(--mono)}.tcp-record button span{white-space:nowrap;flex:none}
+.tcp-record button>div{width:clamp(48px,18%,120px);position:relative;justify-content:flex-end;flex-shrink:0}
+.tcp-record button>div:before{content:'';position:absolute;inset:auto 4px;height:1px;background:currentColor;opacity:.4}
+.tcp-record [data-side=server]>div{justify-content:flex-start}.tcp-record button>div svg{position:relative}
+.tcp-record code{flex:1;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+@container wb (max-width:530px){
+ .tcp-record button{padding:10px;gap:7px}.tcp-record button>div{width:25px}.tcp-record button span{display:none}.tcp-record code{font-size:12px}
+ .tcp-ends small{font-size:11px}.tcp-ends>div{font-size:14px}.tcp-flight{margin-inline:0}.tcp-flight>div:before,.tcp-flight>div:after{height:37px}
+ .tcp-window>div{font-size:12px}.tcp-window>div small{font-size:11px}
+ .tcp-main .wb-set{gap:6px}
+}

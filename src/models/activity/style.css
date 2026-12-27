@@ -1,0 +1,279 @@
+/* All component colours derive from the shared light and dark palettes. */
+.ak-scene {
+  --ak-ink:var(--blue);
+  --ak-fill:var(--blue-soft);
+  display:grid;
+  gap:16px;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  container:ak / inline-size;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.ak-scene [data-ak=blue]{--ak-ink:var(--blue);--ak-fill:var(--blue-soft)}
+.ak-scene [data-ak=violet]{--ak-ink:var(--violet);--ak-fill:var(--violet-soft)}
+.ak-scene [data-ak=green]{--ak-ink:var(--green);--ak-fill:var(--green-soft)}
+.ak-scene [data-ak=amber]{--ak-ink:var(--amber);--ak-fill:var(--amber-soft)}
+.ak-scene [data-ak=red]{--ak-ink:var(--red);--ak-fill:var(--red-soft)}
+.ak-scene [data-ak=dim]{--ak-ink:var(--muted);--ak-fill:var(--low)}
+.ak-scene [data-ak]{
+  color:var(--ak-ink);
+  transition-property:color,background-color,box-shadow,transform,height,width,left,top,border-radius;
+  transition-duration:.34s;
+  transition-timing-function:var(--ease)
+}
+.ak-scene :where(b,strong){font-weight:630}
+.ak-heading,.ak-actions,.ak-legend,.ak-batches {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+}
+.ak-heading{justify-content:space-between;color:var(--ink);font-weight:525}
+.ak-heading output,.ak-key{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  background:var(--ak-fill);
+  border-radius:99px;
+  font-weight:565;
+  padding:6px 13px;
+  font-size:14px;
+}
+.ak-stage{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  min-height:158px;
+  align-content:center;
+  gap:16px;
+  padding:clamp(14px,3.5cqi,27px);
+  border-radius:24px;
+  background:var(--surface);
+  border:1px solid var(--line)
+}
+.ak-stage>*{min-width:0}
+.ak-controls{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(186px,100%),1fr));
+  gap:12px clamp(14px,3cqi,26px);
+  align-items:center
+}
+.ak-controls .kl-choice{align-self:end}
+.ak-controls .kl-segments{align-self:center}
+.ak-controls .kl-segments>button{padding-inline:10px;min-height:48px}
+.ak-controls button{max-width:100%}
+.ak-controls>.ak-actions{grid-column:1/-1}
+.ak-actions button{min-height:48px}
+.ak-note{font-size:14px;line-height:1.68;color:var(--muted)}
+.ak-legend{justify-content:center}
+.ak-key{padding:5px 11px;font-size:13px}
+.ak-batches{font-size:14px;justify-content:center}
+.ak-batches b{color:var(--green);background:var(--green-soft);padding:5px 12px;border-radius:9px;font-family:var(--mono);animation:ak-arrive .35s var(--spring)}
+@keyframes ak-arrive {from{opacity:.2;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+
+/* Cells and disk ranges. */
+.ak-tiles,.ak-blocks{display:grid;gap:clamp(4px,1cqi,9px)}
+.ak-chip{
+  min-width:0;
+  min-height:clamp(42px,7cqi,60px);
+  background:var(--ak-fill);
+  border-radius:14px;
+  text-align:center;
+  padding:7px 0;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:3px;
+  line-height:1.3;
+  font-size:clamp(14px,2.4cqi,18px);
+}
+.ak-chip[data-ak=dim]{border-radius:8px}
+.ak-chip[data-marked=true]{box-shadow:inset 0 0 0 2.5px var(--blue);transform:translateY(-3px)}
+.ak-chip small{font-size:13px}
+.ak-chip b{display:grid;place-items:center}
+.ak-chip b,.ak-node b{animation:ak-value .32s var(--ease)}
+@keyframes ak-value{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}
+.ak-compact .ak-chip{min-height:34px;font-size:14px;border-radius:9px}
+.ak-blocks{grid-template-columns:repeat(8,minmax(0,1fr))}
+.ak-blocks>div{padding:6px 5px 5px;border:1px solid currentColor;border-radius:14px;text-align:center;min-width:0;animation:ak-arrive .35s var(--ease)}
+.ak-blocks>div>span{font-size:13px;font-weight:565}
+.ak-blocks .ak-tiles{gap:3px;margin-top:6px}
+.ak-blocks .ak-chip{border-radius:7px}
+.ak-select-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ak-select-blocks button{display:grid;place-items:center;gap:5px;border-radius:17px;padding:15px 4px;background:var(--ak-fill);font-size:14px}
+.ak-select-blocks button:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.ak-select-blocks button:active{transform:scale(.96)}
+.ak-select-blocks button:is([data-ak=blue],[data-ak=violet]) svg{animation:ak-transfer .95s var(--ease) 3}
+@keyframes ak-transfer{50%{transform:translateY(4px);opacity:.55}}
+
+/* Networks are horizontal when the words fit, vertical for narrow lessons. */
+.ak-chain,.ak-link,.ak-branch,.ak-fork{display:flex;align-items:stretch;min-width:0}
+.ak-link{flex:1 1 0}
+.ak-link+.ak-link{flex-grow:1.32}
+.ak-node{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;background:var(--ak-fill);border-radius:21px;padding:14px 6px}
+.ak-node[data-ak=dim]{border-radius:13px}
+.ak-node>span{font-size:14px;font-weight:530}
+.ak-node b{font-size:clamp(15px,2cqi,19px);letter-spacing:-.01em}
+.ak-rail{width:24%;position:relative;align-self:center;height:20px;flex-shrink:0}
+.ak-rail>svg{position:absolute}
+.ak-rail>svg:first-child{width:100%;height:10px;left:0;top:5px;overflow:visible}
+.ak-rail>svg:first-child path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 14;animation:ak-stream 1.05s linear 3}
+.ak-rail[data-stop] path{animation:none!important;opacity:.58}
+.ak-rail>svg:nth-child(2){right:-2px;top:1px}
+.ak-rail>svg:nth-child(3){display:none}
+@keyframes ak-stream{to{stroke-dashoffset:-56}}
+.ak-fork{max-width:660px;width:100%;justify-self:center;align-items:center}
+.ak-fork>.ak-node{position:relative;flex-basis:32%;flex-grow:0;min-height:105px}
+.ak-fork>.ak-node::after{content:"";position:absolute;left:100%;width:32%;top:50%;border-top:2px solid var(--outline)}
+.ak-fork>div+div{margin-left:10%;flex-grow:1;display:grid;gap:8px;min-width:0}
+.ak-branch{position:relative}
+.ak-branch::before{content:"";position:absolute;top:-4px;bottom:-4px;left:0;border-left:2px solid var(--outline)}
+.ak-branch:first-child::before{top:50%}
+.ak-branch:last-child::before{bottom:50%}
+.ak-branch .ak-node{display:grid;grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:1px 12px;padding:10px 14px;border-radius:15px}
+.ak-branch svg{grid-row:span 2}
+.ak-branch .ak-node b{font-family:var(--mono);font-size:15px}
+
+/* Time, order and counters. */
+.ak-axes{display:grid;gap:11px;padding-top:6px}
+.ak-axis{display:grid;align-items:center;grid-template-columns:5em minmax(0,1fr) 4.4em;gap:16px;min-height:29px;font-size:14px}
+.ak-axis>b{font-family:var(--mono);font-size:13px;text-align:right}
+.ak-ruler{height:24px;position:relative;border-radius:5px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 10%);border-right:1px solid var(--line)}
+.ak-ruler::before{content:"";position:absolute;inset:calc(50% - 1px) 0 auto 0;height:2px;background:var(--outline)}
+.ak-ruler>*{position:absolute;top:50%;transform:translateY(-50%);transition:left .34s var(--ease)}
+.ak-ruler .ak-band{height:13px;background:var(--ak-ink);opacity:.8;border-radius:4px}
+.ak-ruler .ak-pin{height:13px;width:13px;transform:translate(-50%,-50%);background:var(--ak-ink);border:2px solid var(--surface);border-radius:50%}
+.ak-ruler .ak-pin[data-ak=dim]{height:10px;width:10px;background:var(--outline)}
+.ak-ruler>em{height:34px;border-left:2px dashed var(--amber);margin-left:-1px}
+.ak-ticks{min-height:unset}
+.ak-ticks div,.ak-x{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ak-ticks div{position:relative}
+.ak-ticks div span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.ak-orbit-layout{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,290px);gap:clamp(14px,6cqi,54px);align-items:center;justify-content:center}
+.ak-orbit{position:relative;aspect-ratio:1}
+.ak-orbit>svg{width:100%;height:100%;display:block}
+.ak-orbit>span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--muted)}
+.ak-orbit>span b{font-size:clamp(25px,6cqi,38px);line-height:1.16;color:var(--blue)}
+.ak-arrow{transform-origin:100px 100px;transition:transform .55s var(--ease)}
+.ak-readouts{display:grid;gap:9px}
+.ak-pair,.ak-cpus>div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:13px;background:var(--ak-fill);padding:10px 14px;font-size:14px}
+.ak-pair b{font-family:var(--mono);font-size:15px}
+.ak-cpus{display:grid;gap:6px}
+.ak-cpus>div{animation:ak-arrive .34s var(--ease);padding:8px 12px}
+.ak-cpus>div>b{min-width:3em}
+.ak-cpus>div>span:last-child{font-family:var(--mono);font-size:13px;min-width:5.6em;text-align:right}
+.ak-slots{position:relative;flex-grow:1;background:color-mix(in srgb,var(--paper) 76%,transparent);height:19px;mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+.ak-slots i{position:absolute;inset:0 auto 0 0;background:currentColor;transition:width .3s var(--ease)}
+
+/* Worker handoff, queue geometry and pressure. */
+.ak-race,.ak-queue{display:flex;align-items:center;position:relative}
+.ak-race{height:103px}
+.ak-race>div{position:absolute;top:0;left:calc(var(--slot)*25%);width:calc(25% - 5px);height:98px}
+.ak-race>div,.ak-queue>div{display:grid;text-align:center;background:var(--ak-fill);padding:13px 5px;border-radius:16px}
+.ak-race>div{flex:1;gap:3px;font-size:14px;min-width:0}
+.ak-race small{display:grid;place-items:center;justify-self:center;width:25px;height:25px;border-radius:50%;background:var(--ak-ink);color:var(--ak-fill);font-size:13px}
+.ak-race>div[data-ak=red]{animation:ak-arrive .38s var(--spring)}
+.ak-queue{height:106px;justify-content:center}
+.ak-queue>div{position:absolute;width:calc(100%/3 - 6px);animation:ak-arrive .4s var(--ease);line-height:1.4}
+.ak-queue b{font-size:22px}
+.ak-queue span,.ak-queue small{font-size:14px}
+.ak-files{display:grid;gap:11px}
+.ak-files>div{display:grid;gap:14px;grid-template-columns:4.8em minmax(0,1fr) 2em;align-items:center;font-size:14px}
+.ak-files b:last-child{text-align:right}
+.ak-hysteresis{height:135px;display:flex;align-items:flex-end;gap:clamp(3px,1.3cqi,12px);position:relative}
+.ak-hysteresis>div{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:9px 9px 3px 3px;background:var(--ak-fill);font-size:14px;padding:5px 0}
+.ak-hysteresis i{position:absolute;inset:auto 0 80%;border-top:2px dashed var(--amber);transition:bottom .32s var(--ease)}
+.ak-hysteresis i.ak-exit{border-color:var(--green)}
+.ak-plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 15px;font-family:var(--mono);font-size:12px;padding:5px 4px}
+.ak-graph{height:140px;position:relative;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/10% 100%;border-bottom:1px solid var(--outline)}
+.ak-graph svg{width:100%;height:100%;overflow:visible}
+.ak-graph :is(polyline,polygon){transition:all .22s var(--ease)}
+.ak-graph i{height:9px;width:9px;position:absolute;background:currentColor;border-radius:50%;transform:translate(-50%,-50%);transition:top .27s var(--ease)}
+.ak-x{grid-column:2;position:relative;height:20px}
+.ak-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ak-x span:first-child{transform:none}
+.ak-x span:last-child{transform:translateX(-100%)}
+.ak-y{display:flex;flex-direction:column;justify-content:space-between;color:var(--muted);line-height:1;text-align:right}
+
+/* Scope, grouping and predicate matrix. */
+.ak-scope,.ak-filter{display:grid;gap:5px}
+.ak-scope>div,.ak-records>div,.ak-filter>div{display:grid;align-items:center;gap:10px;grid-template-columns:auto minmax(0,1fr) auto}
+.ak-scope>div,.ak-records>div{border-radius:12px;background:var(--ak-fill);padding:8px 14px;font-size:14px}
+.ak-scope>div[data-focus]{box-shadow:inset 0 0 0 2px var(--blue);transform:translateX(4px)}
+.ak-scope>div>span:first-child{width:1em;text-align:center}
+.ak-records{position:relative;height:252px;max-width:600px;width:100%;justify-self:center}
+.ak-records>div{position:absolute;width:90%;gap:6px;height:37px;padding:6px 9px;font-family:var(--mono);font-size:clamp(12px,3.5cqi,14px);grid-template-columns:auto minmax(0,1fr) auto}
+.ak-records>div>b{text-align:center}
+.ak-records small{font-size:13px}
+.ak-filter>div{grid-template-columns:2em 1fr 1fr 1fr 2em;text-align:center;gap:5px;font-size:14px}
+.ak-filter>div:not(:first-child){font-family:var(--mono)}
+.ak-filter [data-ak]{padding:7px 0;background:var(--ak-fill);border-radius:9px}
+
+@container ak (max-width:530px){
+  .ak-scene .ak-heading{align-items:flex-start;flex-direction:column}
+  .ak-heading output{font-size:14px}
+  .ak-controls{gap:12px}
+  .ak-stage{gap:13px;border-radius:19px}
+  .ak-chip{font-size:14px;border-radius:9px}
+  .ak-chip small{font-size:12px}
+  .ak-chain{flex-direction:column}
+  .ak-link{flex-direction:column}
+  .ak-link .ak-node{padding:9px 12px;flex-direction:row;gap:11px;border-radius:13px}
+  .ak-link .ak-node b{margin-left:auto}
+  .ak-link .ak-node svg{width:20px;height:20px}
+  .ak-link .ak-rail{height:22px;width:18px}
+  .ak-link .ak-rail>:nth-child(-n+2){display:none}
+  .ak-link .ak-rail>:last-child{display:block;top:2px;left:0;animation:ak-transfer .9s var(--ease) 3}
+  .ak-link .ak-rail[data-stop]>svg{animation:none}
+  .ak-axis{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:13px}
+  .ak-axis .ak-ruler{grid-column:1/-1;grid-row:2;margin-inline:5px}
+  .ak-axis .ak-pin{width:11px;height:11px}
+  .ak-axis .ak-pin[data-ak=dim]{width:8px;height:8px}
+  .ak-ticks>i{display:none}
+  .ak-ticks>div{grid-column:1/-1}
+  .ak-orbit-layout{grid-template-columns:minmax(0,150px) minmax(0,1.3fr);gap:12px}
+  .ak-pair{display:grid;gap:3px;padding:6px 9px}
+  .ak-pair,.ak-pair b{font-size:13px}
+  .ak-fork .ak-node{padding-inline:8px;gap:2px}
+  .ak-branch .ak-node{display:flex;text-align:center}
+  .ak-branch .ak-node b,.ak-branch .ak-node>span{font-size:13px}
+  .ak-branch .ak-node svg{display:none}
+  .ak-fork>.ak-node{flex-basis:35%}
+  .ak-fork>.ak-node::after{width:29%}
+  .ak-branch .ak-rail{width:20%}
+  .ak-race{height:206px}
+  .ak-race>div{top:calc(var(--row)*50%);left:calc(var(--col)*50%);width:calc(50% - 5px)}
+  .ak-select-blocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container ak (max-width:390px){
+  .ak-actions button{font-size:14px;padding-inline:14px}
+  .ak-stage{padding:13px 10px}
+  .ak-chip,.ak-compact .ak-chip{font-size:13px}
+  .ak-chip svg{width:17px}
+  .ak-legend{gap:5px}
+  .ak-key{font-size:12px;padding:5px 9px}
+  .ak-orbit-layout{grid-template-columns:1fr}
+  .ak-orbit{width:145px;justify-self:center}
+  .ak-readouts{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .ak-pair{gap:5px;grid-template-rows:1fr auto;text-align:center;justify-content:center;padding:7px 3px}
+  .ak-pair,.ak-pair b{font-size:12px}
+  .ak-fork>.ak-node b{font-size:13px}
+  .ak-fork .ak-node>span{font-size:12px}
+  .ak-branch .ak-node b{font-size:12px}
+  .ak-files>div{gap:6px;font-size:13px;grid-template-columns:4.3em minmax(0,1fr) 2em}
+  .ak-files .ak-tiles,.ak-blocks{gap:3px}
+  .ak-blocks>div{padding:3px;border-radius:10px}
+  .ak-blocks .ak-chip{min-height:34px;font-size:12px}
+  .ak-cpus>div{font-size:13px;padding-inline:8px;gap:6px}
+  .ak-cpus>div svg{display:none}
+  .ak-hysteresis>div{font-size:12px}
+  .ak-scope>div{gap:5px;padding-inline:8px;font-size:13px}
+  .ak-filter>div{font-size:12px;gap:3px}
+}
+html.reduce .ak-scene *,html.reduce .ak-scene *::before,html.reduce .ak-scene *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  .ak-scene *,.ak-scene *::before,.ak-scene *::after{animation:none!important;transition:none!important}
+}

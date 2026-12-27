@@ -1,0 +1,64 @@
+.source-anchor,.source-anchor a,.source-sequence,.source-sequence button,.read-through summary{display:flex;align-items:center;gap:12px}
+.source-anchor{margin:21px 0;background:var(--surface);border-radius:22px;padding:10px 13px}
+.source-anchor a{padding:7px 10px;color:var(--blue);flex:1;border-radius:14px}
+.source-anchor a:hover{background:var(--blue-soft)}
+.source-anchor a span{flex:1}
+.source-anchor b,.source-anchor small{display:block;font:560 16px/1.6 var(--mono);overflow-wrap:anywhere}
+.source-anchor small{font-weight:430;color:var(--muted);font-size:13px}
+.read-through{border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2vw,27px);margin-block:19px}
+.read-through h3{font-size:calc(var(--read) + 2px);font-weight:570;line-height:1.66}
+.source-sequence{margin:20px 0 19px;gap:6px;flex-wrap:wrap}
+.source-sequence button{gap:8px;color:var(--body);background:var(--low);padding:10px 13px 10px 10px;border-radius:14px;text-align:left;min-height:44px;transition:background .21s,border-radius .32s var(--spring)}
+.source-sequence button:hover{background:var(--high)}
+.source-sequence button span{display:grid;place-items:center;height:23px;width:23px;font-weight:580;font-size:13px;background:var(--paper);color:var(--blue);border-radius:50%;flex-shrink:0}
+.source-sequence button[aria-pressed=true]{color:var(--on-blue);background:var(--blue);border-radius:22px}
+.source-sequence code,.read-stop a{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.read-stop{animation:kl-enter .4s var(--ease)}.read-stop a{min-width:0;max-width:100%}.read-stop .kl-actions{margin-top:6px;justify-content:space-between}
+.read-through details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.read-through summary{justify-content:space-between;cursor:pointer;list-style:none;color:var(--blue);font-weight:550;font-size:15px;min-height:39px}
+.read-through summary::-webkit-details-marker{display:none}
+.read-through details p{animation:kl-enter .4s var(--ease);margin-top:9px}
+.lesson-ref{flex-wrap:wrap;gap:5px 23px;font-size:14px}
+.lesson-note textarea{width:100%;resize:vertical;font-size:var(--read);line-height:1.8;border-radius:19px;display:block;background:var(--surface);color:var(--ink);padding:17px 20px;min-height:120px;border:1px solid var(--line)}
+.lesson-note textarea::placeholder{color:var(--muted)}
+.lesson-note>div{font-size:13px;color:var(--muted);margin:9px 5px}
+.lesson-extra{margin-top:35px;background:var(--blue-soft);color:var(--blue-strong);border-radius:24px;font-size:14px;padding:22px 26px;gap:18px;transition:background .25s,box-shadow .25s}
+.lesson-extra:hover{box-shadow:var(--elevation)}.lesson-extra b{display:block;margin-top:5px;font-size:18px;font-weight:580;color:var(--ink)}.lesson-extra span{flex:1}
+.lesson-done{justify-content:center;flex-wrap:wrap;padding:39px 0}
+.lesson-nav{align-items:stretch;gap:15px;border-top:1px solid var(--line);padding-top:18px}
+.lesson-nav a{max-width:48%;border-radius:18px;padding:15px 18px}.lesson-nav small{font-size:14px;color:var(--blue);font-weight:540}
+.lesson-nav a:last-child{text-align:right}.lesson-nav a:last-child small{justify-content:flex-end}.lesson-nav a:hover{background:var(--surface)}
+.lesson-nav b{display:block;font-size:16px;font-weight:540;margin-top:6px}
+@media(max-width:1060px){
+ .kl-lesson{display:block;padding-top:0;--limit:904px}
+ .lesson-side{margin:0 calc(var(--pad) * -.5) 10px;display:flex;align-items:center;gap:10px;top:var(--top);z-index:25;padding:7px calc(var(--pad) * .5);background:var(--header-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow:visible}
+ .lesson-side .kl-choice{flex:1;max-width:360px}.lesson-side .kl-choice [data-slot=select-trigger]{min-height:41px;padding:8px 12px}
+ .lesson-side .lesson-outline{display:flex;margin-left:auto}.lesson-index{display:none}
+ .kl-lesson :is(section,.lesson-topic){scroll-margin-top:56px}
+ .lesson-label{margin-top:7px}
+}
+@media(max-width:660px){
+ .kl-lesson{padding-bottom:27px}.lesson-meta{gap:2px}.lesson-meta>a{font-size:13px}.lesson-meta .kl-icon{width:37px;min-height:41px}.lesson-meta .kl-icon svg{width:18px}
+ .lesson-label{font-size:13px;gap:3px 12px}.lesson-label span:first-child{width:100%;font-size:14px}
+ .lesson-head{margin-bottom:21px}.lesson-head h1{font-size:clamp(27px,6.9vw,36px);margin:8px 0 12px}.lesson-head .kl-rich{font-size:var(--read)}
+ .demo-frame{padding:6px 13px 17px;border-radius:23px}.demo-header{padding-bottom:6px}.lesson-demo[data-full=true]{padding:0}.lesson-demo[data-full=true] .demo-frame{padding-inline:14px;border:0;border-radius:0}
+ .lesson-width h2{margin-bottom:13px}.lesson-steps{padding:16px}.step-content{padding:16px;min-height:169px;margin:18px 0 12px}
+ .step-track button{min-height:40px;justify-content:center}.step-track button:not(:last-child)::before{top:19px}.step-track button span{display:none}
+ .step-track button i{width:27px;height:27px;font-size:12px;box-shadow:0 0 0 3px var(--surface)}
+ .lesson-topic h3 button{padding:14px;gap:8px}.lesson-topic h3 button span:first-child{font-size:12.5px;min-width:47px}
+ .lesson-topic>div{padding:0 15px 14px}.source-anchor{gap:2px;padding:8px}.source-anchor a{gap:7px}.source-anchor a>svg:first-child{display:none}
+ .source-anchor b{font-size:14px}.source-anchor small{font-size:12px}.source-sequence code,.read-stop a{font-size:12px}
+ .snippet>div{padding-left:17px}.snippet pre{padding:16px 14px;font-size:max(13px,calc(var(--read) - 3px))}.snippet-line{padding-left:2.15em}.snippet-line::before{margin-left:-2.15em;width:2.15em}
+ .lesson-extra{padding:18px;gap:10px}.lesson-extra b{font-size:16px}.lesson-done{padding:27px 0}.lesson-nav a{padding:7px 4px}.lesson-nav b{font-size:14px}
+}
+@media(max-width:390px){.lesson-side .lesson-outline{padding-inline:11px;gap:5px}.demo-frame{padding-inline:10px}.lesson-steps{padding-inline:12px}}
+@media print{.kl-lesson{display:block}.lesson-side,.kl-playback,.lesson-done,.lesson-nav,.demo-header,.lesson-meta>div{display:none}.lesson-topic>div[hidden]{display:block}.lesson-width>section{margin-top:23px}}
+
+.snippet>div .kl-icon{flex-shrink:0}
+.snippet>div .kl-icon:hover,.snippet>div .kl-icon[data-state=open]{color:#fff;background:#344769}
+@media(max-width:510px){
+  .snippet>div{gap:3px;padding:6px 8px 6px 12px}
+  .snippet>div>strong{font-size:13px;overflow-wrap:anywhere}
+  .snippet>div>svg{display:none}
+  .snippet>div .kl-icon{width:37px;min-height:40px}
+}

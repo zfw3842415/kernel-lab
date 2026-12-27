@@ -1,0 +1,42 @@
+.trace-top,.trace-tools,.trace-active>div{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.trace-top{flex-wrap:wrap;gap:7px 12px}.trace-err{font-size:15px;color:var(--red)}
+.trace-tools{gap:6px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.trace-tools span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.trace-tools b{font-family:var(--mono);font-weight:540;min-width:27px;text-align:center}
+.trace-tools .kl-icon{width:39px;min-height:39px}
+.trace-layout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px;font-size:14px}
+.trace-labels,.trace-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;grid-auto-rows:43px}
+.trace-labels{padding:33px 0 8px}.trace-labels span{display:flex;align-items:center;font-weight:540;color:var(--body)}
+.trace-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--outline) transparent;padding-inline:5px;overscroll-behavior-inline:contain}
+.trace-inner{position:relative;grid-template-rows:27px repeat(4,43px);padding-bottom:8px;transition:width .36s var(--ease)}
+.trace-inner:after{content:'';position:absolute;inset:32px -1px 8px auto;width:1px;background:var(--line)}
+.trace-ticks{font:450 12px var(--mono);color:var(--muted);position:relative}
+.trace-ticks span{position:absolute;top:50%;translate:-50% -50%;white-space:nowrap}
+.trace-ticks span:first-child{translate:0 -50%}.trace-ticks span:last-child{translate:-100% -50%}
+.trace-tools small{font-size:12px;white-space:nowrap;flex:none}
+.trace-lane{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-color:var(--surface);position:relative}
+.trace-lane small{position:absolute;left:13px;top:50%;translate:0 -50%;color:var(--muted)}
+.trace-lane button{container:span / inline-size;position:absolute;min-width:2px;inset-block:2px;font-size:13px;color:var(--tone);border-radius:8px;background:var(--soft);border:1px solid var(--paper);transition:background .24s,color .23s,border-radius .3s var(--spring);overflow:hidden;text-align:center}
+.trace-lane button span{display:block;white-space:nowrap;overflow:hidden;margin:0 6px;text-overflow:ellipsis;pointer-events:none}
+@container span (max-width:45px){
+ .trace-lane button span{color:transparent;font-size:0;margin:auto;display:grid;place-items:center}
+ .trace-lane button span:after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--tone)}
+ .trace-lane button[aria-pressed=true] span:after{background:var(--paper)}
+}
+.trace-lane button:hover{box-shadow:inset 0 0 0 1px var(--tone);z-index:1}
+.trace-lane button[aria-pressed=true]{background:var(--tone);color:var(--paper);border-radius:11px;box-shadow:0 0 0 1px var(--tone);z-index:2}
+.trace-crossline{position:absolute;top:27px;bottom:8px;border-left:1.5px dashed var(--ink);transition:left .37s var(--ease);pointer-events:none;z-index:3}
+.trace-crossline:before{content:'';width:8px;height:8px;position:absolute;left:-5px;top:0;border-radius:3px;background:var(--ink);rotate:45deg}
+.trace-active{background:var(--soft);border-radius:17px;padding:17px 20px;margin-top:14px;animation:kl-enter .36s var(--ease);font-size:15px;line-height:1.7;color:var(--body)}
+.trace-active strong{color:var(--tone);font-size:18px}
+.trace-active b{color:var(--tone);font:570 15px var(--mono)}.trace-active small{display:block;font-size:13px;margin:3px 0 8px;color:var(--body)}
+.trace-active>div{flex-wrap:wrap;gap:3px 9px}
+@container wb (max-width:560px){
+ .trace-layout{gap:3px;font-size:12px}.trace-labels span{font-weight:520}.trace-active{padding:14px;font-size:14px}.trace-ticks{font-size:10.5px}
+ .trace-view{padding-inline:11px}.trace-tools{margin-bottom:4px}.trace-lane button{font-size:12px;border-radius:6px}
+ .trace-lane button span{margin-inline:3px}.trace-active strong{font-size:16px}
+ .trace-top .kl-link{padding-inline:5px}.trace-top .kl-segments>button{font-size:13px;padding-inline:10px}
+}
+@container wb (max-width:500px){.trace-ticks span:nth-child(even){display:none}}
+@container wb (max-width:360px){.trace-tools{gap:2px}.trace-tools span{font-size:12px}.trace-tools small{font-size:11px}}
+@container wb (max-width:380px){.trace-labels{font-size:11px}.trace-top .kl-link{margin-left:auto}}

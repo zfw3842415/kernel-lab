@@ -1,0 +1,50 @@
+.buddy-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:16px 0 13px;row-gap:6px}
+.buddy-grid button{background:var(--green-soft);color:var(--green);min-height:clamp(36px,7cqi,58px);font:540 clamp(12px,2.4cqi,18px)/1 var(--mono);display:grid;place-items:center;isolation:isolate;position:relative;opacity:1;transition:background .35s,color .25s,margin .35s var(--spring),border-radius .32s var(--ease)}
+.buddy-grid [data-left=true]{border-top-left-radius:12px;border-bottom-left-radius:12px;margin-left:3px}
+.buddy-grid [data-right=true]{border-top-right-radius:12px;border-bottom-right-radius:12px;margin-right:3px}
+.buddy-grid [data-cell=busy]{background:var(--violet-soft);color:var(--violet)}
+.buddy-grid [data-cell=selected]{background:var(--blue);color:var(--on-blue)}
+.buddy-grid [data-buddy=true]::after{content:'';position:absolute;border-block:2px dashed var(--amber);inset:1px 0;border-radius:inherit}
+.buddy-grid [data-buddy=true][data-left=true]::after{border-left:2px dashed var(--amber)}
+.buddy-grid [data-buddy=true][data-right=true]::after{border-right:2px dashed var(--amber)}
+.buddy-grid [data-cell=busy]:hover{background:var(--blue-soft)}
+.buddy-grid button span{animation:buddy-pop .4s var(--spring)}
+@keyframes buddy-pop{from{opacity:.47;scale:.77}to{opacity:1;scale:1}}
+.buddy-key{display:flex;gap:7px 18px;flex-wrap:wrap;margin-block:12px 18px;color:var(--muted);font-size:13px}
+.buddy-key>span{display:flex;align-items:center;gap:7px}
+.buddy-key>span:before{content:'';width:15px;height:15px;background:var(--green-soft);border-radius:5px;display:block}
+.buddy-key>span:nth-child(2):before{background:var(--violet-soft)}.buddy-key>span:nth-child(3):before{background:var(--blue)}
+.buddy-key>span:last-child:before{background:transparent;border:2px dashed var(--amber)}
+.buddy-picked{color:var(--blue-strong);font-size:14px;line-height:1.7;margin:8px 0 0 28px}
+.buddy-lists h3{font-size:16px;margin-bottom:9px}
+.buddy-lists>div{display:grid;grid-template-columns:78px 46px minmax(0,1fr);align-items:center;gap:8px;padding:5px 10px;border-radius:10px;min-height:36px;transition:background .23s}
+.buddy-lists>div[data-current=true]{background:var(--paper)}
+.buddy-lists b{font:530 14px var(--mono)}.buddy-lists small,.buddy-lists i{font-style:normal;color:var(--muted)}
+.buddy-lists>div>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.buddy-lists span{font:570 13px var(--mono);padding:5px 9px;border-radius:8px;background:var(--green-soft);color:var(--green);animation:kl-enter .28s var(--ease)}
+.buddy-steps,.buddy-steps span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--green);font-weight:540}.buddy-steps{justify-content:space-between;height:40px}
+.buddy-operate{display:flex;align-items:flex-end;gap:13px;flex-wrap:wrap;margin-top:18px}.buddy-operate .kl-choice{min-width:182px}
+@container wb (max-width:560px){
+ .buddy-lists>div{grid-template-columns:61px 42px minmax(0,1fr);padding-inline:7px;gap:4px}.buddy-lists b{font-size:12px}.buddy-lists span{padding:4px 6px}
+ .buddy-grid [data-left=true]{margin-left:2px}.buddy-grid [data-right=true]{margin-right:2px}.buddy-key{font-size:12px;gap:6px 9px}
+ .buddy-operate{display:grid;grid-template-columns:minmax(0,1fr)}.buddy-operate .kl-actions{gap:7px}
+}
+
+
+.buddy-tools{display:grid;gap:8px}
+.buddy-tools :is(.buddy-operate,.wb-actions){margin:0}
+.buddy-tools .kl-choice [data-slot=select-trigger],.buddy-tools .kl-btn.outline{background:var(--paper)}
+.buddy-tools .buddy-operate{align-items:end}
+.buddy-tools .kl-actions{flex:1 1 auto}
+.buddy-tools .kl-actions .kl-btn{flex:1}
+.buddy-steps{margin-block:-9px}
+@container wb (max-width:560px){
+ .buddy-tools .buddy-operate{gap:9px}
+ .buddy-tools .kl-btn{font-size:13px;padding-inline:8px;gap:4px}
+ .buddy-tools .kl-link{font-size:13px}
+ .buddy-tools .kl-choice{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center}
+ .buddy-tools .kl-choice label{margin:0}
+ .buddy-tools .kl-actions .kl-btn{min-height:44px}
+ .buddy-picked{margin-top:3px}
+}
+@container wb (max-width:312px){.buddy-tools .kl-btn svg{display:none}}

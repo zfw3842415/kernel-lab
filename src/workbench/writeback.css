@@ -1,0 +1,47 @@
+.fs-plane{background:var(--paper);padding:19px;border-radius:21px}
+.fs-plane h3,.fs-result,.fs-crash,.fs-crash span,.fs-transit>div,.fs-object{display:flex;align-items:center;gap:10px}
+.fs-plane h3{font-size:16px;color:var(--body);font-weight:590}
+.fs-pair,.fs-transit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fs-pair{margin-top:14px}
+.fs-object{border-radius:15px;background:var(--surface);color:var(--muted);padding:14px 13px;animation:fs-come .44s var(--spring);flex-wrap:wrap}
+.fs-object[data-used=true]{background:var(--soft);color:var(--tone)}
+.fs-object>span:nth-child(2){flex:1 0 100px}
+.fs-object small,.fs-object>span:last-child{font-size:12.5px}.fs-object strong{font-size:18px;line-height:1.4;display:block}
+.fs-transit>div{position:relative;font-size:13.5px;gap:8px;color:var(--muted);justify-content:center;padding:13px 0}
+.fs-transit [data-dirty=true]{color:var(--amber)}
+.fs-transit [data-sync=true]{color:var(--green);font-weight:570}
+.fs-transit [data-sync=true] svg{animation:fs-transfer .84s var(--ease) both}
+@keyframes fs-come{from{opacity:.4;translate:0 -5px;scale:.97}}
+@keyframes fs-transfer{0%{translate:0 -14px;opacity:0}50%{opacity:1}80%{translate:0 12px;opacity:.8}100%{translate:0 0}}
+.fs-result{margin-top:18px;font-size:15px;gap:8px;color:var(--muted);justify-content:center;flex-wrap:wrap}
+.fs-result b{font-weight:570;color:var(--green);font-size:17px;animation:fs-come .45s var(--spring)}
+.fs-pipeline[data-online=false] .fs-plane:first-child{animation:fs-out .88s var(--ease)}
+@keyframes fs-out{0%{opacity:0;scale:.95}42%{opacity:.4;filter:saturate(.2)}}
+.fs-commands{display:flex;flex-wrap:wrap;gap:7px}
+.fs-commands .kl-btn{min-height:45px;gap:3px;padding-inline:15px;flex:1 0 auto}
+.fs-commands code{font-size:13px;font-weight:570}
+.fs-crash{justify-content:space-between;flex-wrap:wrap}.fs-crash span{font-size:13px;color:var(--muted);gap:5px}
+.fs-crash .kl-btn:first-child:has(.lucide-power){color:var(--red);background:var(--red-soft)}
+@container wb (max-width:555px){
+ .fs-plane{padding:13px}.fs-pair{gap:6px}.fs-object{padding:12px 9px;gap:3px}.fs-object>svg,.fs-result>svg:first-child{display:none}.fs-object>span:nth-child(2){flex:1 1 100%}
+ .fs-object small,.fs-object>span:last-child{font-size:11.5px}.fs-object strong{font-size:16px}.fs-transit>div{padding:10px 0}
+ .fs-result{font-size:14px}.fs-result b{font-size:15px}
+}
+
+
+.fs-commands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fs-commands .kl-btn{min-width:0;padding-inline:3px;position:relative}
+.fs-commands .kl-btn svg{position:absolute;right:1px;top:-4px;background:var(--green);color:var(--paper);border-radius:50%;padding:2px}
+@container wb (max-width:680px){
+ .fs-commands{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .fs-commands .kl-btn{grid-column:span 2;padding-inline:1px}
+ .fs-commands .kl-btn:nth-child(-n+2){grid-column:span 3}
+ .fs-commands .kl-btn:nth-child(3),.fs-commands .kl-btn:nth-child(5){letter-spacing:-.04em}
+ .fs-commands .kl-btn:nth-child(3) code{font-size:clamp(11px,3.6cqi,13px)}
+ .fs-plane{padding:11px}.fs-pair{margin-top:9px}.fs-transit>div{padding-block:8px}
+ .fs-plane .wb-set{gap:5px;font-size:14px}
+ .fs-plane h3{font-size:14px;gap:5px}.fs-plane .wb-set small{font-size:11.5px}
+ .fs-crash .kl-btn{min-height:44px}.fs-crash span{font-size:12px}
+ .fs-result{margin-top:12px}
+}
+@container wb (max-width:355px){.fs-commands code{font-size:11px}.fs-crash span>svg{display:none}.fs-crash{gap:6px}}
