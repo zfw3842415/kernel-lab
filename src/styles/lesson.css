@@ -6,9 +6,9 @@
 .lesson-index{padding:24px 3px 0}
 .lesson-index>span{font-size:13px;color:var(--muted);font-weight:570;padding-left:15px}
 .lesson-index nav{position:relative;margin:11px 0 15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.lesson-index nav button,.lesson-index a{justify-content:flex-start;display:flex;gap:8px;width:100%;text-align:left;align-items:center;min-height:45px;border-radius:30px;padding:8px 16px;font-size:14px;color:var(--muted);font-weight:470;transition:background .2s,color .2s}
+.lesson-index nav button,.lesson-index a{justify-content:flex-start;display:flex;gap:8px;width:100%;text-align:left;align-items:center;min-height:44px;border-radius:12px;padding:8px 16px 8px 24px;font-size:14px;color:var(--muted);font-weight:470;transition:background .2s,color .2s}
 .lesson-index nav button:hover,.lesson-index a:hover{color:var(--ink);background:var(--low)}
-.lesson-index nav button[aria-current]{color:var(--blue-strong);background:var(--blue-soft);font-weight:600}
+.lesson-index nav button[aria-current]{box-shadow:inset 3px 0 var(--blue);color:var(--blue-strong);background:var(--blue-soft);font-weight:600}
 .lesson-index a{color:var(--blue)}
 .lesson-meta,.lesson-meta>div,.lesson-label,.lesson-label span,.lesson-kicker,.demo-header,.demo-header>span,.lesson-note h2,.lesson-extra,.lesson-done,.lesson-nav,.lesson-nav small,.lesson-note>div,.lesson-ref{display:flex;gap:9px;align-items:center}
 .lesson-meta,.lesson-note>div,.lesson-nav{justify-content:space-between}
@@ -20,6 +20,7 @@
 .lesson-label .kl-textlink{font-weight:470;min-height:32px}
 .lesson-head{margin-bottom:27px}
 .lesson-head h1{font-size:clamp(34px,3.45vw,54px);margin:9px 0 15px;letter-spacing:-.038em;font-weight:640;line-height:1.28;overflow-wrap:anywhere;text-wrap:balance}
+.lesson-head .title-phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance}
 .lesson-head .kl-rich{font-size:calc(var(--read) + 1px);line-height:1.82;color:var(--body);max-width:43em;text-wrap:pretty}
 .demo-frame{padding:12px clamp(18px,2.2vw,30px) clamp(21px,2.2vw,30px);border:1px solid var(--line);border-radius:30px;background:var(--surface);max-width:1044px;margin:auto}
 .demo-header{gap:13px;padding:0 0 10px;color:var(--muted);font-size:13px}

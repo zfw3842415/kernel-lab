@@ -2,6 +2,8 @@
 
 [打开交互课程](https://zfw3842415.github.io/kernel-lab/) · [全书导航](./COURSE.md) · [Linux 版本对照](https://zfw3842415.github.io/kernel-lab/#/versions) · [源码索引](https://zfw3842415.github.io/kernel-lab/#/source) · [下载示例](https://zfw3842415.github.io/kernel-lab/kernel-examples.zip)
 
+在页头点击九点图标可切换课程，或回到 [CS Labs 课程书架](https://zfw3842415.github.io/cs-labs/) 搜索四门课程的小节与实验。
+
 如果一个线程花了 230 μs 才读完文件，CPU 也忙了 230 μs 吗？打开 [read() 时间线](https://zfw3842415.github.io/kernel-lab/#/lab/trace)，点选读线程的阻塞区间，再切换到热缓存。比较系统调用、CPU、线程和块设备四条轨道，区分执行、等待与排队。
 
 课程按 Wolfgang Mauerer 著、郭旭译的《深入 Linux 内核架构》编排。原书主要讨论 Linux 2.6.24。这里用中文重新讲解机制，将现代实现定位到 [Linux v7.4 源码树](https://github.com/torvalds/linux/tree/v7.4)。2026 年 12 月 27 日核对时，[kernel.org](https://www.kernel.org/) 的 Latest Release 为 7.4，发布日为 2026 年 12 月 20 日。课程固定到该正式标签，便于复核源码和行号。

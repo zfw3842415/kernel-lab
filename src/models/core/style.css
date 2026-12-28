@@ -70,7 +70,7 @@
 .kc-track em{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);transition:left .25s var(--ease)}
 .kc-axis{font:520 12px/1.5 var(--mono);color:var(--muted);text-align:right}
 .kc-axis>div{position:relative;height:18px}
-.kc-axis>div span{position:absolute;transform:translateX(-50%)}
+.kc-axis>div span{position:absolute;transform:translateX(-50%);width:max-content;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kc-axis>div span:first-child{transform:none}
 .kc-axis>div span:last-child{transform:translateX(-100%)}
 .kc-eqn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:580px}

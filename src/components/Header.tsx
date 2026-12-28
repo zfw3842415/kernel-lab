@@ -1,3 +1,4 @@
+import {CourseSwitcher} from './CourseSwitcher'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,BookOpen,BookOpenText,BookMarked,Check,ChevronDown,ExternalLink,FileDown,FlaskConical,Github,Glasses,GraduationCap,Home,Menu,Monitor,Moon,Search,Settings2,Sun,TextCursorInput,Waypoints} from 'lucide-react'
 import {bookLink} from '../course'
@@ -129,6 +130,7 @@ export function Header({route}:{route:string}){
       <button className="kl-search-launch" onClick={find} aria-label="搜索课程"><Search size={22}/><span>搜索课程、内核符号或页码</span><kbd>Ctrl K</kbd></button>
       <div className="kl-tools">
         <VersionOptions/><i/>
+        <CourseSwitcher current="kernel-lab"/>
         <Tip label={dark?'切换到浅色':'切换到深色'}><button className="kl-icon kl-theme" aria-label={dark?'切换到浅色':'切换到深色'} onClick={()=>prefs.appearance(dark?'light':'dark')}>{dark?<Sun size={22}/>:<Moon size={22}/>}</button></Tip>
         <Tip label="阅读设置"><button className="kl-icon kl-prefs-button" aria-label="阅读设置" onClick={settings}><Settings2 size={23}/></button></Tip>
         <Tip label="在 GitHub 查看项目"><a aria-label="GitHub 项目" className="kl-icon kl-gh" href={repository} target="_blank" rel="noreferrer"><Github size={22}/></a></Tip>

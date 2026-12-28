@@ -7,13 +7,13 @@
 .kl-brand b{font-weight:550;color:var(--blue)}
 .kl-brand svg{transition:transform .45s var(--spring)}
 .kl-brand:hover svg{transform:rotate(-12deg)}
-.kl-search-launch{min-width:0;gap:13px;padding:0 18px 0 20px;background:var(--low);color:var(--muted);border-radius:32px;height:50px;text-align:left;font-size:15px;transition:background .25s,box-shadow .25s}
+.kl-search-launch{min-width:0;gap:12px;padding:0 18px 0 20px;background:var(--low);color:var(--muted);border-radius:16px;height:48px;text-align:left;font-size:15px;transition:background .25s,box-shadow .25s}
 .kl-search-launch:hover{background:var(--high)}
 .kl-search-launch span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kl-search-launch kbd{font-size:12.5px;line-height:1.7;padding:0 7px;border:1px solid color-mix(in srgb,var(--outline) 72%,transparent);border-radius:6px;font-family:var(--ui);font-weight:540}
 .kl-search-launch svg{color:var(--body)}
 .kl-tools{gap:3px;justify-self:end;color:var(--body)}
-.kl-version{gap:9px;padding:0 13px;min-height:42px;font-size:15px;font-weight:540;white-space:nowrap;border-radius:32px;color:var(--ink);transition:background .22s}
+.kl-version{gap:8px;padding:0 12px;min-height:42px;font-size:15px;font-weight:540;white-space:nowrap;border-radius:12px;color:var(--ink);transition:background .22s}
 .kl-version:hover,.kl-version[data-state=open]{background:var(--low)}
 .kl-version svg{transition:transform .3s var(--spring)}
 .kl-version[data-state=open] svg{transform:rotate(180deg)}
@@ -94,3 +94,10 @@
 @media(max-width:400px){.kl-bar .kl-brand{font-size:20px;gap:6px}.kl-brand svg{width:29px}.kl-version{padding-inline:6px}.kl-live{display:none}.kl-bar .kl-icon{width:40px}.kl-search-launch{width:41px}.kl-row small{font-size:12.5px}.kl-row{gap:5px;padding-inline:7px}}
 @media(max-width:346px){.kl-tools .kl-version{display:none}}
 @media(min-width:821px) and (max-height:715px){.kl-rail,.rail-extra{gap:4px}.kl-rail a{min-height:56px;gap:2px}.rail-extra{padding-top:10px}}
+
+.kl-tools .kl-icon{border-radius:12px}
+.kl-version,.kl-search-launch kbd{font-variant-numeric:tabular-nums}
+@media(min-width:821px) and (max-width:900px){
+ .kl-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+ .kl-bar .kl-search-launch{padding-inline:12px;gap:8px}
+}

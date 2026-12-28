@@ -121,7 +121,7 @@ export default function Lesson({u,sub}:{u:Unit;sub?:string}){
         </div>
         <p className="lesson-label"><span>{id}　{u.name}</span><span><Clock size={15}/>{estimate(u)} 分钟</span>
           <a className="kl-textlink" href={bookLink(u.page,id)}><BookOpen size={16}/>原书第 {u.page}{u.last>u.page?'–'+u.last:''} 页</a></p>
-        <h1>{l.title}</h1>
+        <h1>{l.title.match(/[^，]+，?/gu)?.map((part,i)=><span className="title-phrase" key={i}>{part}</span>)}</h1>
         <p className="kl-rich"><Rich text={l.lead}/></p>
       </div>
       <Interactive u={u}/>
