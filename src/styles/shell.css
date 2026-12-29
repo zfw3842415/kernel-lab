@@ -18,7 +18,7 @@
 .kl-version svg{transition:transform .3s var(--spring)}
 .kl-version[data-state=open] svg{transform:rotate(180deg)}
 .kl-live{width:9px;height:9px;background:#26a563;border-radius:50%}
-.kl-tools i{height:21px;width:1px;background:var(--line);margin:0 7px}
+.kl-tools>i{height:21px;width:1px;background:var(--line);margin:0 7px}
 .kl-tools .kl-more{display:none}
 .kl-rail{position:fixed;inset:var(--top) auto 0 0;width:var(--rail);display:flex;align-items:center;flex-direction:column;gap:11px;padding:9px 0 max(22px,env(safe-area-inset-bottom));background:var(--paper);z-index:53;overflow-y:auto;scrollbar-width:none}
 .rail-extra{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:auto;padding-top:24px}
@@ -73,10 +73,10 @@
  .kl-bar{grid-template-columns:minmax(200px,1fr) minmax(285px,510px) minmax(288px,1fr)}
 }
 @media(max-width:1000px){
- .kl-bar{grid-template-columns:180px minmax(0,1fr) auto;gap:16px}.kl-brand{font-size:23px}.kl-search-launch kbd{display:none}.kl-tools{gap:0}.kl-version{padding-inline:8px;font-size:14px}.kl-tools i{margin-inline:3px}
+ .kl-bar{grid-template-columns:180px minmax(0,1fr) auto;gap:16px}.kl-brand{font-size:23px}.kl-search-launch kbd{display:none}.kl-tools{gap:0}.kl-version{padding-inline:8px;font-size:14px}.kl-tools>i{margin-inline:3px}
 }
 @media(max-width:820px){
- .kl-bar{padding-inline:var(--pad);grid-template-columns:auto 1fr auto;gap:16px}.kl-brand svg{width:32px;height:32px}.kl-tools .kl-more{display:grid}.kl-tools .kl-prefs-button,.kl-tools .kl-gh,.kl-tools i{display:none}
+ .kl-bar{padding-inline:var(--pad);grid-template-columns:auto 1fr auto;gap:16px}.kl-brand svg{width:32px;height:32px}.kl-tools .kl-more{display:grid}.kl-tools .kl-prefs-button,.kl-tools .kl-gh,.kl-tools>i{display:none}
  .kl-search-launch{height:44px;padding-left:15px;font-size:14px;gap:10px}
  .kl-rail{inset:auto 0 0;width:100%;height:calc(var(--nav-bottom) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);flex-direction:row;justify-content:space-evenly;gap:0;background:var(--surface);border-top:1px solid var(--line);overflow:visible}
  .kl-rail a{flex:1;font-size:12px;min-width:0;gap:3px}.kl-rail a span{width:min(60px,88%);min-height:32px}.kl-rail a svg{width:22px;height:22px}
