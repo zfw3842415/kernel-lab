@@ -1,0 +1,20 @@
+[
+  {
+    "id": "paper-light",
+    "title": "纸上微光",
+    "detail": "轻柔琴音",
+    "sha256": "279bbfb619ec1d32a144678757f18e9598a95265a2e6ad9d34bf068bf0b97f54"
+  },
+  {
+    "id": "by-the-window",
+    "title": "窗边",
+    "detail": "木吉他与弦乐",
+    "sha256": "4c2600fbe59cda4644f2bf95a8d1a440151d1aea073ca5bdab7d37b24859e300"
+  },
+  {
+    "id": "night-flight",
+    "title": "夜航",
+    "detail": "氛围电子",
+    "sha256": "4448b9b9f78a9eec9b43bf5f835d78426942555fc29aed7d29daed60a82f9cc5"
+  }
+]

@@ -1,9 +1,11 @@
+import {checkMusic,musicFiles} from './music.mjs'
 import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {gzipSync} from 'node:zlib'
 
+const audioBytes=checkMusic()
 const root=fileURLToPath(new URL('../',import.meta.url))
 const checks=[
   /\bgithub_pat_[A-Za-z0-9_]{20,}/,
@@ -33,12 +35,12 @@ for(const file of index){
 }
 const dist=resolve(root,'dist')
 const output=readdirSync(dist,{recursive:true}).map(String).map(f=>f.replaceAll('\\','/')).filter(f=>statSync(resolve(dist,f)).isFile())
-const required=['.nojekyll','index.html','offline.html','kernel-examples.zip','THIRD_PARTY_NOTICES.txt']
+const required=[...musicFiles,'.nojekyll','index.html','offline.html','kernel-examples.zip','THIRD_PARTY_NOTICES.txt']
 for(const file of required)if(!output.includes(file))throw Error('Missing '+file)
 for(const file of output){
   if(!required.includes(file)&&!/^assets\/[\w.-]+\.(js|css|woff2)$/.test(file))throw Error('Unexpected Pages asset '+file)
   const data=readFileSync(resolve(dist,file))
-  if(data.length>(file==="offline.html"?9500000:5500000))throw Error('Check size of '+file)
+  if(data.length>(file==="offline.html"?9500000+audioBytes:5500000))throw Error('Check size of '+file)
   audit(file,data)
 }
 for(const file of ['index.html','offline.html']){
