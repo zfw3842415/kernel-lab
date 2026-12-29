@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {ArrowUpRight, Boxes, Check, CodeXml, Cpu, Terminal} from 'lucide-react'
+import {ArrowUpRight, Binary, Boxes, Check, CodeXml, Cpu, Terminal} from 'lucide-react'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from './ui/dropdown-menu'
@@ -9,6 +9,7 @@ const courses = [
   ['csapp-lab', '计算机系统', Cpu],
   ['kernel-lab', 'Linux 内核', Terminal],
   ['container-lab', 'Docker 与 Kubernetes', Boxes],
+  ['code-lab', '编码', Binary],
 ] as const
 
 type Course = typeof courses[number][0]
