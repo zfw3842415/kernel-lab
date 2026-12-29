@@ -25,7 +25,7 @@ export function Resolution(){
 export function TimerWheel(){
   const [delay,setDelay]=useState(10),[elapsed,setElapsed]=useState(3)
   const r=wheel(delay,elapsed)
-  return <Board goal="从 26 出发，滑过 31 和 0，再走到橙色目标。" outcome={r.reached?'已到期':`还差 ${delay-elapsed} 拍`} ink={r.reached?'green':'blue'}
+  return <Board goal="把实际推进调到 0 拍，从刻度 26 越过 31 和 0，走到到期刻度。" outcome={r.reached?'已到期':`还差 ${delay-elapsed} 拍`} ink={r.reached?'green':'blue'}
     note="5 位计数器演算。两点距离须小于半圈。用当前值减目标值并取模，结果在 0 到 15 内就表示已经到期。"
     controls={<>
       <Scale label="设定延迟" min={1} max={15} value={delay} onChange={setDelay} unit=" 拍"/>
@@ -96,7 +96,7 @@ export function NoHz(){
 export function TickBroadcast(){
   const [second,setSecond]=useState(12),[mode,setMode]=useState(0)
   const r=broadcast(second,!!mode)
-  return <Board goal="让两颗 CPU 的期限重合，再切换本地计时。" outcome={`广播需要 ${r.batches.length} 批`}
+  return <Board goal="让 CPU 2 和 CPU 3 同时到期，再让 CPU 1 的本地设备保持运行。" outcome={`广播需要 ${r.batches.length} 批`}
     note="CPU 2、3 在深度空闲时停掉本地事件设备。简化的一次性广播只通知当批到期者，橙线标出广播侧最先要设置的时间。"
     controls={<>
       <Scale label="CPU 2 期限" min={8} max={24} unit=" ms" value={second} onChange={setSecond}/>

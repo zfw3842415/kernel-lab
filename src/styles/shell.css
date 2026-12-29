@@ -81,6 +81,10 @@
  .kl-rail{inset:auto 0 0;width:100%;height:calc(var(--nav-bottom) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);flex-direction:row;justify-content:space-evenly;gap:0;background:var(--surface);border-top:1px solid var(--line);overflow:visible}
  .kl-rail a{flex:1;font-size:12px;min-width:0;gap:3px}.kl-rail a span{width:min(60px,88%);min-height:32px}.kl-rail a svg{width:22px;height:22px}
  .rail-extra{display:none}.site-footer{padding-bottom:23px}
+ /* Reading and lab tools use the entire viewport. The same five destinations
+    remain in the header's menu while working inside a lesson. */
+ .kl-rail[data-workspace=true]{display:none}
+ .kl-rail[data-workspace=true]~.kl-page{--nav-bottom:0px}
 }
 @media(max-width:675px){
  .kl-bar{display:flex;gap:0;padding-inline:var(--pad) 8px}.kl-tools .kl-theme{display:none}

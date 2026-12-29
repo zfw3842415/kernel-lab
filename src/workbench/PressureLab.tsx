@@ -7,6 +7,7 @@ import './modern.css'
 
 const title={wait:'等 I/O',run:'可运行',idle:'休眠'}
 const marks={wait:CirclePause,run:MoveRight,idle:Minus}
+const windows=[[0,1,2,3,4],[5,6,7,8,9]]
 const options=[['wait','等 I/O'],['run','可运行'],['idle','休眠']] as const
 const patterns:[Pattern,string][]=[['separate','交错等待'],['together','同时等待'],['sleep','一条休眠'],['none','清除等待']]
 export default function PressureLab(){
@@ -32,7 +33,9 @@ export default function PressureLab(){
         <div className="wb-set"><h3>编辑线程状态</h3><small>每格 100 ms</small></div>
         <Segments label="绘制状态" options={options} value={pen} onChange={v=>select(v as Phase)}/>
         <div className="psi-table">
-          {rows.map((r,k)=><div key={k}><b>{k?'B':'A'}</b>{r.map((phase,i)=>{
+          {windows.map((indices,half)=><div key={half} className="psi-window">
+          {rows.map((r,k)=><div key={k}><b>{k?'B':'A'}</b>{indices.map(i=>{
+            const phase=r[i]
             const Icon=marks[phase]
             return <button key={i} data-phase={phase} data-selected={focus===i} onClick={()=>edit(k,i)}
               aria-label={'线程 '+(k?'B':'A')+' 第 '+(i+1)+' 格，'+title[phase]} title={i*100+'–'+(i+1)*100+' ms · '+title[phase]}>
@@ -40,10 +43,11 @@ export default function PressureLab(){
             </button>
           })}</div>)}
           {(['some','full'] as const).map(t=><div className="psi-output" key={t} data-tone={t==='some'?'amber':'red'}>
-            <b>{t}</b>{slots.map((s,i)=><button key={i} aria-label={t+' 第 '+(i+1)+' 格，'+(s[t]?'计入':'不计入')} aria-pressed={focus===i}
-              data-stall={s[t]} onClick={()=>point(i)}><i/></button>)}
+            <b>{t}</b>{indices.map(i=><button key={i} aria-label={t+' 第 '+(i+1)+' 格，'+(slots[i][t]?'计入':'不计入')} aria-pressed={focus===i}
+              data-stall={slots[i][t]} onClick={()=>point(i)}><i/></button>)}
           </div>)}
-          <div className="psi-ruler"><span>0</span><span>500</span><span>1000 ms</span></div>
+          <div className="psi-ruler"><span>{half*500}</span><span>{half*500+500} ms</span></div>
+          </div>)}
         </div>
         <Caption key={focus+rows.flat().join()} tone={here.full?'red':here.some?'amber':'green'}>
           <b>{focus*100}–{(focus+1)*100} ms　</b>

@@ -83,7 +83,7 @@ export function Workers(){
 export function AgeScan(){
   const [at,setAt]=useState(2),[age,setAge]=useState(30),[interval,setInterval]=useState(5)
   const r=scan(at,age,interval)
-  return <Board goal="把变脏时刻从第 5 秒挪到第 6 秒。" outcome={`最早在 ${r.chosen} s 符合`}
+  return <Board goal="先把变脏时刻调到第 5 秒，再调到第 6 秒，比较额外等待时间。" outcome={`最早在 ${r.chosen} s 符合`}
     note={`检查从 0 秒起每 ${interval} 秒发生一次。到龄后还等 ${r.extra} 秒才碰上检查。实际回写有其他触发来源，符合年龄也不代表已经写完。`}
     controls={<>
       <Scale label="变脏时刻" min={0} max={10} value={at} onChange={setAt} unit=" s"/>
@@ -102,7 +102,7 @@ export function AgeScan(){
 export function DirtyStats(){
   const [sent,setSent]=useState(64),[done,setDone]=useState(0)
   const r=dirtyStats(96*256,sent*256,done*256)
-  return <Board goal="让 Dirty 减少 64 MiB，但保持设备完成量为零。" outcome={`仍待完成 ${r.dirty+r.pending} MiB`}
+  return <Board goal="先把「已提交」调到 0，再调回 64 MiB。完成量仍为零，Dirty 去了哪里？" outcome={`仍待完成 ${r.dirty+r.pending} MiB`}
     note={`每格 8 MiB，基础页按 4 KiB 算。nr_dirty 为 ${r.dirty*256} 页，nr_writeback 为 ${r.pending*256} 页。只跟踪这批 96 MiB，不考虑再次写脏。`}
     controls={<>
       <Scale label="已提交" min={0} max={96} step={8} value={sent} onChange={n=>{setSent(n);setDone(Math.min(done,n))}} unit=" MiB"/>

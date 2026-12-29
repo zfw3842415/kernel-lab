@@ -64,11 +64,15 @@ export function Mapping(){
 export function Readahead(){
   const [stride,setStride]=useState(1),[order,setOrder]=useState(1)
   const r=prefetch(stride,1<<order)
-  return <Board goal="读五次，尝试让命中增加且没有闲置预读页。" outcome={`命中 ${r.hits.length}/5 · 共取 ${r.cache.size} 页`}
+  const windowLabel='预读窗口（含当前页）'
+  return <Board goal="保持读取步长为 1 页，比较三种窗口的命中次数和未用页数。" outcome={`命中 ${r.hits.length}/5 · 共取 ${r.cache.size} 页`}
     note={`访问 ${r.requests.join(' → ')}。未命中时从当前页起装入固定窗口，无淘汰。结束时有 ${r.wasted.length} 页暂未使用。真实预读会按访问历史调整。`}
     controls={<>
       <Scale label="读取步长" value={stride} min={1} max={3} unit=" 页" onChange={setStride}/>
-      <Modes label="含当前页的窗口" value={order} set={setOrder} items={['1 页','2 页','4 页']}/>
+      <div className="ak-prefetch-window">
+        <span aria-hidden="true">{windowLabel}</span>
+        <Modes label={windowLabel} value={order} set={setOrder} items={['1 页','2 页','4 页']}/>
+      </div>
     </>}>
     <Tiles cols={8} items={seq(16).map(i=>({text:i,sub:r.hits.includes(i)?'中':r.misses.includes(i)?'读':r.cache.has(i)?'余':'·',
       ink:r.hits.includes(i)?'green':r.misses.includes(i)?'blue':r.cache.has(i)?'amber':'dim'}))}/>

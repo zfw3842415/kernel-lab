@@ -17,14 +17,15 @@ export default function Stream(){
   return <>
     <Stage name="TCP · 单向传输 400 字节" reset={()=>begin(true)}>
       <Segments label="线路条件" options={[[ 'reliable','无丢包'],['loss','丢弃第 2 段']]} value={loss?'loss':'reliable'} onChange={s=>begin(s==='loss')}/>
+      <Playback at={at} last={frames.length-1} label="报文" seek={seek} describe={i=>i?detail(frames[i].message!):'开始'} control={String(loss)} ms={2180}/>
       <div className="wb-panel tcp-main">
         <div className="tcp-ends">
           <div><Monitor size={21}/><b>客户端</b><small key={f.left}>{f.left}</small></div>
           <div><Server size={21}/><b>服务端</b><small key={f.right}>{f.right}</small></div>
         </div>
-        <div key={at} data-side={direction} data-lost={msg?.lost} data-wait={msg?.kind==='RTO'} className="tcp-flight">
+        <div key={'flight-'+at} data-side={direction} data-lost={msg?.lost} data-wait={msg?.kind==='RTO'} className="tcp-flight">
           <span>{!msg?'等待握手':msg.kind==='RTO'?<><Timer size={19}/>等待超时</>:detail(msg)}</span>
-          <div>{msg&&msg.kind!=='RTO'&&<>
+          <div data-step-motion="packet">{msg&&msg.kind!=='RTO'&&<>
             <i/>{msg.lost?<WifiOff size={20}/>:direction==='client'?<ArrowRight size={23}/>:<ArrowLeft size={23}/>}
           </>}</div>
         </div>
@@ -39,9 +40,8 @@ export default function Stream(){
             <span>{ack?'已确认':arrived?'已收到':state==='lost'?'缺失':'未发送'}</span>
           </div>
         })}</div>
-        <Caption key={at} tone={msg?.lost?'red':direction==='server'?'green':'blue'}>{msg?.detail??'初始序列号分别为 1000 与 7000。按播放或逐步推进，检查两个 SYN 如何改变后续序列号。'}</Caption>
+        <Caption key={'caption-'+at} tone={msg?.lost?'red':direction==='server'?'green':'blue'}>{msg?.detail??'初始序列号分别为 1000 与 7000。按播放或逐步推进，检查两个 SYN 如何改变后续序列号。'}</Caption>
       </div>
-      <Playback at={at} last={frames.length-1} label="报文" seek={seek} describe={i=>i?detail(frames[i].message!):'开始'} control={String(loss)} ms={2180}/>
     </Stage>
     <div className="wb-actions">
       <button className="kl-btn" onClick={()=>seek(Math.min(at+1,frames.length-1))} disabled={at===frames.length-1}>推进报文<ArrowRight size={17}/></button>

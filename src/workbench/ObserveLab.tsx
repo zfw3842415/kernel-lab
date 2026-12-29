@@ -20,13 +20,14 @@ export default function ObserveLab(){
   const hit=latest&&latest.cpu!==latest.exit
   return <>
     <Stage name="eBPF · 延迟直方图" reset={reset}>
+      <Playback at={count} last={samples.length} label="观测样本" ms={1260} seek={seek} describe={i=>i+' 对事件'}/>
       <div className="wb-panel obs-panel">
         <div className="wb-set"><h3>按返回时的 CPU 计数</h3>
           <Segments label="统计 CPU" options={[[ 'all','合并'],['0','CPU 0'],['1','CPU 1']]} value={lane} onChange={s=>change(s as Lane)}/>
         </div>
         <div className="obs-event">
           <div><span>入口 · sys_enter</span><b>{latest?'CPU '+latest.cpu+' · '+latest.start+' μs':'等待调用'}</b></div>
-          <span key={count} data-migrate={!!hit}><Cpu size={18}/>{latest?'TID '+latest.tid:'TID'}<ArrowRight size={15}/></span>
+          <span key={count} data-migrate={!!hit} data-step-motion="event"><Cpu size={18}/>{latest?'TID '+latest.tid:'TID'}<ArrowRight size={15}/></span>
           <div><span>出口 · sys_exit</span><b>{latest?'CPU '+latest.exit+' · '+latest.end+' μs':'等待返回'}</b></div>
         </div>
         <div className="obs-bars" role="group" aria-label="按微秒区间分桶">
@@ -43,7 +44,6 @@ export default function ObserveLab(){
             latest&&<>最新一对事件相差 {latency(latest)} μs。{hit?'线程发生迁移，关联键保持为同一个 TID。':''}{lane==='all'||Number(lane)===latest.exit?'计入 CPU '+latest.exit+' 对应的桶。':'这次返回落在另一个 CPU，当前视图的计数不变。'}</>}
         </Caption>
       </div>
-      <Playback at={count} last={samples.length} label="观测样本" ms={1260} seek={seek} describe={i=>i+' 对事件'}/>
       <div className="obs-controls">
         <span>{count} / {samples.length} 对事件</span>
         <button className="kl-btn secondary small" disabled={count===samples.length} onClick={()=>seek(samples.length)}>统计全部<ChevronsRight size={17}/></button>

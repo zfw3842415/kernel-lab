@@ -118,6 +118,6 @@ export function Hooks(){
       <Chip x={175} y={152} w={94} label="OUTPUT" c={mark(has('out'),'blue')} mono/>
       <Chip x={308} y={141} w={85} label="POST" small="发往链路" c={mark(has('post'))} mono/>
     </Sheet>
-    <Caption>PRE 与 POST 表示路由前与离开前的钩子，R 是转发方向的判断点。</Caption>
+    <Caption>PRE 和 POST 分别表示路由前、离开前的钩子。{stopped?'× 表示包在此停止转发。':'R 表示路由判断点。'}</Caption>
   </Lab>
 }

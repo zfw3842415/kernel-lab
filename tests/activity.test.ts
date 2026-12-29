@@ -102,6 +102,7 @@ test('15.5 NO_HZ eligibility and wake event',()=>{
 })
 test('15.6 same-deadline broadcasts coalesce, local timers are excluded',()=>{
   assert.deepEqual(broadcast(12,false).batches,[12,20])
+  assert.deepEqual(broadcast(20,false).targets,[12,20,20])
   assert.deepEqual(broadcast(20,true).batches,[20])
   assert.deepEqual(broadcast(8,true).targets,[null,8,20])
 })
@@ -126,6 +127,8 @@ test('16.3 all indices of one folio resolve the same base with distinct offsets'
   assert.equal(folioLookup(8,4).base,8)
 })
 test('16.4 fixed-window prefetch distinguishes hits from unused pages',()=>{
+  const windows=[1,2,4].map(size=>prefetch(1,size))
+  assert.deepEqual(windows.map(r=>[r.hits.length,r.wasted.length]),[[0,0],[2,1],[3,3]])
   const sequential=prefetch(1,2)
   assert.deepEqual(sequential.hits,[1,3])
   assert.deepEqual(sequential.wasted,[5])
@@ -168,9 +171,10 @@ test('17.5 one worker can be assigned once only, dispatch is not completion',()=
 test('17.6 dirty age crosses a check boundary',()=>{
   assert.deepEqual(scan(2,30,5),{ready:32,chosen:35,extra:3})
   assert.equal(scan(5,30,5).extra,0)
-  assert.equal(scan(6,30,5).chosen,40)
+  assert.deepEqual(scan(6,30,5),{ready:36,chosen:40,extra:4})
 })
 test('17.7 distinguish writeback in progress from successful completion',()=>{
+  assert.deepEqual(dirtyStats(24576,0,0),{dirty:96,pending:0,clean:0})
   assert.deepEqual(dirtyStats(24576,16384,0),{dirty:32,pending:64,clean:0})
 })
 test('17.8 age may prevent using the entire budget',()=>{
@@ -191,6 +195,8 @@ test('17.10 large inodes yield to smaller ones and fresh data is not dropped',()
   assert.equal(freshQueue[0].pages,8)
 })
 test('17.11 congestion can persist below the entry level',()=>{
+  const displayed=levels.slice(0,6)
+  assert.deepEqual([7,4].map(off=>congestion(displayed,off).edges),[4,2])
   const r=congestion(levels.slice(0,7),4)
   assert.equal(r.edges,2)
   assert.deepEqual(r.flags,[false,true,true,true,true,false,false])

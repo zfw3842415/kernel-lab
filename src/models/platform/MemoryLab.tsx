@@ -180,7 +180,7 @@ export function TokenPriority() {
 export function Ahead() {
   const [size,setSize]=useState(2),[kind,setKind]=useState(0)
   const {batch,next,hits,extra}=prefetch(2**size,kind===0)
-  return <Experiment tip="让第 40 槽触发一次换入。改变窗口，再换成跳跃访问，检查预取的页到底用了几个。"
+  return <Experiment tip="第 40 槽是请求页。调整窗口大小，比较邻近访问和跳跃访问各命中几页。"
     tools={<><Options label="首个窗口页数" items={['1 页','2 页','4 页','8 页']} value={size} onChange={setSize}/>
       <Options label="访问顺序" items={['邻近访问','跳跃访问']} value={kind} onChange={setKind}/></>}
     color={extra?'amber':'green'}

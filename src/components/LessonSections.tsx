@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useState,type CSSProperties} from 'react'
 import {ArrowRight,ArrowUpRight,BookOpen,Check,ChevronDown,ChevronRight,Code2,Copy,ExternalLink,FileCode,GitBranch,Layers} from 'lucide-react'
 import {Playback} from './Playback'
 import {Example} from './Example'
@@ -12,17 +12,24 @@ import {kernel} from '../site'
 
 export function Steps({steps}:{steps:Lesson['steps']}){
   const [i,seek]=useState(0)
-  const [actor,value,info]=steps[i]
+  const track={
+    '--edge':50/steps.length+'%',
+    '--position':i/Math.max(1,steps.length-1)
+  } as CSSProperties
   return <div className="lesson-steps">
-    <div className="step-track">{steps.map(([k],j)=>
+    <div className="step-track" style={track} role="group" aria-label="选择案例步骤">{steps.map(([k],j)=>
       <button key={j} aria-label={'第 '+(j+1)+' 步 '+k} aria-current={j===i?'step':undefined} data-past={j<i} onClick={()=>seek(j)}>
         <i>{j<i?<Check size={15} strokeWidth={2.7}/>:j+1}</i><span>{k}</span>
       </button>
     )}</div>
-    <div className="step-content" key={i} aria-live="polite">
-      <small>{actor}</small>
-      <strong><Rich text={value}/></strong>
-      <Prose text={info}/>
+    <div className="step-content" aria-live="polite" aria-atomic="true">
+      {steps.map(([actor,value,info],j)=>
+        <div key={j} aria-hidden={i!==j} data-position={j<i?'past':j===i?'current':'future'}>
+          <small>{actor}</small>
+          <strong><Rich text={value}/></strong>
+          <Prose text={info}/>
+        </div>
+      )}
     </div>
     <Playback at={i} last={steps.length-1} seek={seek} label="案例" describe={j=>steps[j][0]} ms={3250}/>
   </div>

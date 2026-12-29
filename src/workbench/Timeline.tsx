@@ -68,6 +68,7 @@ export default function Timeline(){
       </div>
       {err&&<p role="alert" className="trace-err">{err}</p>}
       <Metrics items={[[ '从零到终点',asMicros(total),'blue'],['线程运行',stat(stats.running),'green'],['线程阻塞',stat(stats.blocked),'amber'],['就绪排队',stat(stats.ready),'violet']]}/>
+      {intervals.length>1&&<Playback label="事件" at={at} last={intervals.length-1} seek={seek} ms={2900} describe={i=>events[i][1]} control={mode+name}/>}
       <div className="wb-panel trace-view">
         <div className="trace-tools"><span title={mode==='local'?name:undefined}>{mode==='local'?name:'教学样本'}</span><small>刻度 · {unit}</small>
           <button className="kl-icon" aria-label="缩小时间线" disabled={zoom===1} onClick={()=>magnify(zoom/2)}><ZoomOut size={18}/></button>
@@ -107,7 +108,6 @@ export default function Timeline(){
         </div>
       </div>
       <Choice label="选择时间区间" value={String(at)} options={events} onChange={v=>seek(+v)}/>
-      {intervals.length>1&&<Playback label="事件" at={at} last={intervals.length-1} seek={seek} ms={2900} describe={i=>events[i][1]} control={mode+name}/>}
       <Caption>{mode==='local'?'只汇总已标注的线程状态区间。没有对应标注时，不推断 CPU 或设备时长。':'按区间起点排序。点选区间或按左右方向键切换事件，比较同一时刻其他轨道的工作。横向重叠的时间不能相加。'}</Caption>
     </Stage>
     <div className="wb-actions">

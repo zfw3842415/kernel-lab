@@ -33,14 +33,14 @@ export default function Bench({lab,task}:{lab:Lab;task?:string}){
     <div className="wb-body">
       <aside className="wb-quests">
         <div className="wb-quest-no"><h2>{lab.modern?'现代拓展':'实验任务'}</h2><span>{count} / {lab.goals.length} 完成</span></div>
-        <div className="wb-task-nav">{lab.goals.map((g,i)=>
+        <nav className="wb-task-nav" aria-label="选择实验任务">{lab.goals.map((g,i)=>
           <a key={g.id} href={labLink(id,g.id)} aria-current={g===aim?'step':undefined} aria-label={g.name+(done(g.id)?' 已完成':'')} data-done={done(g.id)}>
             <span>{done(g.id)?<Check size={16}/>:i+1}</span>{g.name}
           </a>
-        )}</div>
-        <div className="wb-brief" key={aim.id}>
-          <p>{aim.prompt}</p>
-          <details><summary><Lightbulb size={17}/>操作提示<ChevronDown size={17}/></summary><p>{aim.hint}</p></details>
+        )}</nav>
+        <div className="wb-brief">
+          <p aria-live="polite" aria-atomic="true">{aim.prompt}</p>
+          <details key={aim.id}><summary><Lightbulb size={17}/>操作提示<ChevronDown size={17}/></summary><p>{aim.hint}</p></details>
           {done(aim.id)&&<a className="wb-pass" href={next?labLink(id,next.id):labLink(nextLab.id)}>
             <Check size={18}/>{next?'已完成，下一项':'全部完成，试试'+nextLab.name}<ArrowRight size={17}/>
           </a>}

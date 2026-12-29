@@ -69,13 +69,22 @@ function VersionOptions(){
     </MenuContent>
   </MenuRoot>
 }
-function ExtraMenu({settings,page}:{settings:()=>void;page:number}){
+const needsWorkspace=(route:string)=>route==='lesson'||route==='lab'||route==='review'
+function ExtraMenu({settings,page,route}:{settings:()=>void;page:number;route:string}){
   const local=typeof document!=='undefined'&&!!document.querySelector('meta[name=course-edition]')
   const opening=useRef(false)
   return <MenuRoot>
     <Trigger className="kl-icon kl-more" aria-label="更多选项"><Menu size={24}/></Trigger>
     <MenuContent align="end" collisionPadding={10} sideOffset={7} onCloseAutoFocus={e=>{if(opening.current){e.preventDefault();opening.current=false}}}>
       <Label>Kernel Lab</Label>
+      {needsWorkspace(route)&&<>
+        {nav.map(({name,path,children,icon:Icon})=>
+          <MenuItem asChild key={path}><a href={'#/'+path} aria-current={children.includes(route)?'page':undefined}>
+            <Icon/>{name}
+          </a></MenuItem>
+        )}
+        <Divider/>
+      </>}
       <MenuItem asChild><a href="#/versions"><Waypoints/>Linux {kernel.version} 版本对照</a></MenuItem>
       <MenuItem asChild><a href="#/source"><TextCursorInput/>查阅内核源码</a></MenuItem>
       <MenuItem asChild><a href={bookLink(page)}><BookOpenText/>原书阅读</a></MenuItem>
@@ -87,7 +96,7 @@ function ExtraMenu({settings,page}:{settings:()=>void;page:number}){
   </MenuRoot>
 }
 function Nav({route,page}:{route:string;page:number}){
-  return <nav aria-label="主导航" className="kl-rail">
+  return <nav aria-label="主导航" className="kl-rail" data-workspace={needsWorkspace(route)}>
     {nav.map(({icon:Icon,name,children,path})=><a key={name} href={'#/'+path} aria-current={children.includes(route)?'page':undefined}>
       <span><Icon size={23} strokeWidth={1.95}/></span>{name}
     </a>)}
@@ -134,7 +143,7 @@ export function Header({route}:{route:string}){
         <Tip label={dark?'切换到浅色':'切换到深色'}><button className="kl-icon kl-theme" aria-label={dark?'切换到浅色':'切换到深色'} onClick={()=>prefs.appearance(dark?'light':'dark')}>{dark?<Sun size={22}/>:<Moon size={22}/>}</button></Tip>
         <Tip label="阅读设置"><button className="kl-icon kl-prefs-button" aria-label="阅读设置" onClick={settings}><Settings2 size={23}/></button></Tip>
         <Tip label="在 GitHub 查看项目"><a aria-label="GitHub 项目" className="kl-icon kl-gh" href={repository} target="_blank" rel="noreferrer"><Github size={22}/></a></Tip>
-        <ExtraMenu settings={settings} page={page}/>
+        <ExtraMenu settings={settings} page={page} route={route}/>
       </div>
     </header>
     <Nav route={route} page={page}/>

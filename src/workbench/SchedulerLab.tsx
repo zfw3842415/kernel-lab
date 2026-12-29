@@ -24,6 +24,7 @@ export default function Scheduler(){
   return <>
     <Stage name="EEVDF · 单核运行队列" reset={()=>configure([...normal])}>
       <Metrics items={[[ '已运行',t+' ms'],['虚拟时间 V',decimal(clock),'green'],[t===maxTime?'下一毫秒':locked?'继续运行':'下一个任务','任务 '+names[chosen],tones[chosen]]]}/>
+      <Playback at={t} seek={seek} last={maxTime} ms={735} label="CPU 调度" describe={n=>n+' 毫秒'} control={JSON.stringify(params)}/>
       <div className="wb-panel cpu-chart">
         <div className="wb-set"><h3>实际 CPU 时间</h3><small>点选色块，回到该次请求</small></div>
         <div className="cpu-gantt">
@@ -47,7 +48,6 @@ export default function Scheduler(){
             <><b>{names[chosen]} 还在执行当前请求。</b> 这里让请求运行到结束，下一个选择点才重新比较资格。</>:<><b>{names[chosen]} 的虚拟截止时间为 {decimal(jobs[chosen].deadline)}。</b> 合格候选者里它排在最前面。{t===maxTime?'已到达 24 ms，结果见上方各任务的累计时间。':'推进 1 ms 看它的实际时间和虚拟时间如何改变。'}</>}
         </Caption>
       </div>
-      <Playback at={t} seek={seek} last={maxTime} ms={735} label="CPU 调度" describe={n=>n+' 毫秒'} control={JSON.stringify(params)}/>
     </Stage>
     <div className="wb-actions">
       <button className="kl-btn" disabled={t===maxTime} onClick={()=>seek(maxTime)}><FastForward size={17}/>运行到 24 ms</button>

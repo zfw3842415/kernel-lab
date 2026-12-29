@@ -109,7 +109,7 @@ export function Hotplug(){
   const found=hit&&!!policy
   const c:Hue=found?'green':hit?'amber':'red'
   const group=installed===2?'输入与存储':types[installed]
-  return <Lab task="让键盘事件找到候选，再阻止用户空间请求加载。" result={found?'可发起加载':hit?'策略跳过':'没有候选'} hue={c}
+  return <Lab task="键盘已有候选模块。把自动加载策略改为「跳过」，还会发起加载请求吗？" result={found?'可发起加载':hit?'策略跳过':'没有候选'} hue={c}
     note="用虚构的 demo 总线简写别名。事件提供匹配字符串，已安装的模块索引给出候选。即便策略允许，最终绑定还取决于内核检查、总线匹配和驱动探测。"
     controls={<>
       <Pick label="新设备" names={types} value={device} set={setDevice}/>
@@ -143,7 +143,7 @@ export function VersionCheck(){
     ['接口 P','82','82',true],
     ['接口 Q',useB?'46':'未引用',newB?'49':'46',!bMismatch],
   ] as const
-  return <Lab task="只改未引用接口的版本，观察两项检查。" result={ok?'图中两项检查通过':!build?'构建标志不同':'Q 的版本不符'} hue={ok?'green':'red'}
+  return <Lab task="先选「仅 P」，再切换接口 Q 的版本，观察两项检查。" result={ok?'图中两项检查通过':!build?'构建标志不同':'Q 的版本不符'} hue={ok?'green':'red'}
     note="假设启用符号版本校验，内核发行号相同。数字是缩短的示意值，构建标志只展示一个字段。检查使用的符号版本并不能证明所有运行时行为兼容。"
     controls={<>
       <Pick label="模块使用的符号" names={['仅 P','P 和 Q']} value={useB} set={setUseB}/>

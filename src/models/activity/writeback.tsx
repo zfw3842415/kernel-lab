@@ -64,7 +64,7 @@ export function Hysteresis(){
   const [off,setOff]=useState(4),[pos,setPos]=useState(6)
   const series=levels.slice(0,pos)
   const r=congestion(series,off),single=congestion(series,7)
-  return <Board goal="旧拥塞模型。把解除线从 7 降到 4。" outcome={`状态切换 ${r.edges} 次`} ink={r.blocked?'amber':'green'}
+  return <Board goal="旧拥塞模型。把解除线调到 7，再降回 4，比较状态切换次数。" outcome={`状态切换 ${r.edges} 次`} ink={r.blocked?'amber':'green'}
     note={`到 8 就进入拥塞，降到 ${off} 或更低才解除。相同占用数可对应不同状态。若每次回落到 7 都解除，当前会切换 ${single.edges} 次。`}
     controls={<>
       <Scale label="解除线" min={3} max={7} value={off} onChange={setOff}/>
@@ -132,7 +132,7 @@ export function SyncScope(){
 export function SyncWait(){
   const [x,setX]=useState(12),[y,setY]=useState(8),[mode,setMode]=useState(1)
   const r=syncCost(x,y,!!mode)
-  return <Board goal="让两条独立路径先发起再等待，找出最后完成的一条。" outcome={`总计 ${r.total} ms · 节省 ${r.saved} ms`}
+  return <Board goal="切换两种组织方式，比较总耗时和最后完成的路径。" outcome={`总计 ${r.total} ms · 节省 ${r.saved} ms`}
     note="每条路径先写数据再做元数据工作，X 和 Y 的后段分别固定为 3、4 ms。橙线是统一等待点。若设备或日志共享，实际并行度会受限。"
     controls={<>
       <Scale label="X 数据阶段" min={2} max={20} value={x} onChange={setX} unit=" ms"/>

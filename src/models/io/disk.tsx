@@ -66,7 +66,7 @@ export function Indirect(){
     setN(Math.min(n,12+slots+slots**2+slots+1))
   }
   const xs=range(path.length+1).map(i=>36+i*288/path.length)
-  return <Lab task="先跳到二次间接的首块，再向前退一块。"
+  return <Lab task="从二次间接首块退一块，再前进一块。寻址要查几个槽位？"
     result={['直接','一次间接','二次间接','三次间接'][depth]+' · '+path.length+' 个槽位'}
     note={'每个索引块容纳 '+kb+' × 1024 ÷ 4 = '+width+' 个指针。前 12 块直达，此后依次跨过 '+width+' 块和 '+width**2+' 块。这里只算寻址结构，不预测设备读取次数。'}
     controls={<>

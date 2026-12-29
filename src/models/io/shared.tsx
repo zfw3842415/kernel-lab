@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { ArrowRight, Check, RotateCcw, AlertCircle } from 'lucide-react'
 import { Scale, Segments } from '../../components/Inputs'
 
@@ -9,6 +9,9 @@ export const range = (n:number) => Array.from({length:n},(_,i)=>i)
 export const num = (n:number) => Math.round(n*100)/100
 export const mark = (state:boolean, good:Hue='green', bad:Hue='idle'):Hue => state ? good : bad
 
+// An unchanged diagram stays still. Only a new result or a different route
+// starts another signal, without remounting the nodes or the controls.
+const IOResult=createContext('')
 type FrameProps = {
   task:string
   result:string
@@ -25,7 +28,7 @@ export function Lab({task,result,note,hue='blue',controls,children}:FrameProps) 
         <Badge size={18} strokeWidth={2.4} aria-hidden="true"/><span key={result} className="io-flash">{result}</span>
       </output>
     </div>
-    <div className="io-board">{children}</div>
+    <div className="io-board"><IOResult.Provider value={result}>{children}</IOResult.Provider></div>
     <div className="io-controls">{controls}</div>
     <p className="io-note">{note}</p>
   </div></section>
@@ -89,9 +92,13 @@ export function Dot({x,y,r=16,label,c='blue',solid=false}:{x:number;y:number;r?:
 type XY = [number,number]
 export function Path({d,c='blue',off=false,dots=false}:{d:string;c?:Hue;off?:boolean;dots?:boolean}){
   const active=!off&&c!=='idle'
+  const result=useContext(IOResult)
   return <g>
-    <path d={d} fill="none" stroke={active?ink(c):'var(--line)'} opacity={active?.35:1} strokeWidth={active?3:2} strokeLinecap="round"/>
-    {active&&<path d={d} className={dots?'io-train io-sparks':'io-train'} fill="none" stroke={ink(c)} strokeWidth={dots?5:2.4} strokeLinecap="round"/>}
+    <path d={d} fill="none" stroke={active?ink(c):'var(--line)'} opacity={active?.72:1}
+      strokeDasharray={active?undefined:'4 5'} strokeWidth={active?2.5:1.8} strokeLinecap="round"/>
+    {active&&<path key={result+'|'+c+'|'+d} d={d} pathLength={1}
+      className={dots?'io-train io-sparks':'io-train'} fill="none"
+      stroke={ink(c)} strokeWidth={dots?5:3.5} strokeLinecap="round"/>}
   </g>
 }
 type WireProps={a:XY;b:XY;c?:Hue;vertical?:boolean;off?:boolean;dots?:boolean}

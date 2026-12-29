@@ -5,7 +5,7 @@
 .cpu-gantt button:hover{filter:brightness(1.2);z-index:1}
 .cpu-gantt i{opacity:.25}
 .cpu-gantt>span{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);pointer-events:none;transition:left .35s var(--ease);border-radius:2px}
-.cpu-ticks span{position:absolute;translate:-50% 0}.cpu-ticks span:first-child{translate:0}.cpu-ticks span:last-child{translate:-100% 0}
+.cpu-ticks span{position:absolute;translate:-50% 0;white-space:nowrap}.cpu-ticks span:first-child{translate:0}.cpu-ticks span:last-child{translate:-100% 0}
 .cpu-ticks{position:relative;height:1.2em;font:500 12px var(--mono);color:var(--muted);margin-bottom:26px}
 .cpu-jobs{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:13px 0 17px}
 .cpu-job{display:grid;grid-template-columns:auto minmax(0,1fr) 121px 45px;gap:15px;align-items:center}

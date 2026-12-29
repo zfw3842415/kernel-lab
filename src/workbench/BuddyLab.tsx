@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {ArrowDown,ArrowUp,Check,FastForward,Grid2X2} from 'lucide-react'
 import {allocate,available,biggest,buddyOf,buddyWins,pages,pool,release,scatter,span,type Event} from './buddy'
+import {buddyStep} from './buddyClock'
 import {Caption,Limits,Metrics,Stage,useQuiet,win} from './shared'
 import {Choice} from '../components/Inputs'
 import './buddy.css'
@@ -25,8 +26,13 @@ export default function Buddy(){
   const playing=i+1<log.length
   useEffect(()=>{
     if(!playing)return
-    const t=window.setTimeout(()=>set({log,i:quiet?log.length-1:i+1}),log.length>9?90:440)
-    return()=>clearTimeout(t)
+    // Task links keep the allocator mounted. Finish the pending operation
+    // without replaying its remaining splits or merges in the new task.
+    const finish=()=>set(s=>s.log===log?{log,i:log.length-1}:s)
+    if(quiet){finish();return}
+    return buddyStep(log.length>9?90:440,()=>{
+      set(s=>s.log===log&&s.i===i?{log,i:i+1}:s)
+    },finish)
   },[i,log,playing,quiet])
   function present(steps:Event[]){
     if(!steps.length)return

@@ -112,7 +112,7 @@ export function Lanes({tracks,max,markers=[],cursor,unit=''}:{tracks:Track[];max
         {cursor!==undefined&&<em aria-hidden style={{left:pct(cursor/max)}}/>}
       </div>
     </div>)}
-    <div className="kc-axis"><span>{unit}</span><div>{[0,...markers,max].map(n=>
+    <div className="kc-axis" data-dense={max >= 10000 && markers.some(n=>n>.75*max)}><span>{unit}</span><div>{[0,...markers,max].map(n=>
       <span key={n} style={{left:pct(n/max)}}>{n}</span>)}</div></div>
   </div>
 }

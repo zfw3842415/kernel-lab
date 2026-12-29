@@ -12,7 +12,7 @@ export function Samples(){
   const rate=[1000,2000][clock], batch=[1,4,8,16][size]
   const {alerts,wait}=dma(rate,batch)
   const wave=range(32).map(i=>(i+1)%batch?'h9':'h3v-20h3v20h3').join('')
-  return <Lab task="把每秒通知降到 150 次以下，首个样本最多等 8 ms。" result={alerts+' 次/秒 · 等 '+wait+' ms'}
+  return <Lab task="将采样率调到 2 kHz，再调整每批样本数。让每秒通知少于 150 次，首个样本最多等 8 ms。" result={alerts+' 次/秒 · 等 '+wait+' ms'}
     hue={mark(alerts<150&&wait<=8,'green','amber')}
     note={'假设 DMA 连续填满一批才通知一次。每批的第一个样本要再等 '+(batch-1)+' 个周期。这里只算攒批时间，未计中断和调度开销。'}
     controls={<>

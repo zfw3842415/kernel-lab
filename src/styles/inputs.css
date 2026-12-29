@@ -51,6 +51,17 @@
 .kl-check{display:inline-grid;place-content:center;overflow:hidden;width:0;opacity:0;transition:width .3s var(--spring),opacity .25s}
 .kl-check svg{margin-right:5px}
 .kl-segments [aria-pressed=true] .kl-check{width:22px;opacity:1}
+/* A stable outline keeps the selected segment legible even where the
+   checkmark is suppressed to save space in a diagram. */
+:is(.kl-lesson,.wb-page) .kl-segments>button{border-radius:10px}
+:is(.kl-lesson,.wb-page) .kl-segments>button[aria-pressed=true]{
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 55%,transparent);
+  font-weight:590
+}
+:is(.kl-lesson,.wb-page) .kl-segments>button:active:not(:disabled){border-radius:10px}
+@media(pointer:coarse){
+  :is(.kl-lesson,.wb-page) .kl-segments>button{min-height:44px}
+}
 button[data-slot=switch]{width:52px;height:32px;border:2px solid var(--muted);border-radius:999px;background:var(--high);box-shadow:none;cursor:pointer}
 button[data-slot=switch][data-state=checked]{background:var(--blue);border-color:var(--blue)}
 button[data-slot=switch] [data-slot=switch-thumb]{width:16px;height:16px;background:var(--muted);translate:6px 0;box-shadow:none;transition:translate .28s var(--spring),background .22s,width .2s,height .2s}

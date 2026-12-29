@@ -75,6 +75,7 @@ test('all 36 I/O scenes have distinct diagrams, SSR-safe controls and live feedb
 })
 
 test('DMA batch and registration examples distinguish timing, types, gaps and deferred probe',()=>{
+  assert.deepEqual(dma(2000,8),{alerts:250,wait:3.5})
   assert.deepEqual(dma(2000,16),{alerts:125,wait:7.5})
   assert.deepEqual(dma(1000,1),{alerts:1000,wait:0})
   assert.equal(new Set([0,1,2].map(row=>resolveDevice(row,2))).size,3)
