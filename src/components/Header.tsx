@@ -1,5 +1,5 @@
 import {ReadingMusic} from './ReadingMusic'
-import {CourseSwitcher} from './CourseSwitcher'
+import {CourseSwitcher, ShelfLink} from './CourseSwitcher'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,BookOpen,BookOpenText,BookMarked,Check,ChevronDown,ExternalLink,FileDown,FlaskConical,Github,Glasses,GraduationCap,Home,Menu,Monitor,Moon,Search,Settings2,Sun,TextCursorInput,Waypoints} from 'lucide-react'
 import {bookLink} from '../course'
@@ -136,8 +136,8 @@ export function Header({route}:{route:string}){
   return <>
     <a className="kl-skip" href="#main-content" onClick={e=>{e.preventDefault();document.querySelector<HTMLElement>('#main-content')?.focus()}}>跳到正文</a>
     <header className="kl-bar">
-      <Brand/>
-      <button className="kl-search-launch" onClick={find} aria-label="搜索课程"><Search size={22}/><span>搜索课程、内核符号或页码</span><kbd>Ctrl K</kbd></button>
+      <div className="cs-trail"><ShelfLink/><Brand/></div>
+      <button className="kl-search-launch" onClick={find} aria-label="搜索课程"><Search size={22}/><span>搜索课程<span>、内核符号或页码</span></span><kbd>Ctrl K</kbd></button>
       <div className="kl-tools">
         <VersionOptions/><i/>
         <ReadingMusic/>

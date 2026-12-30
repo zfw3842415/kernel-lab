@@ -31,12 +31,50 @@ html:has(.mast-home) [data-slot].cs-menu {
 .cs-menu .cs-dest svg:last-child:not(:first-child){width:18px;height:18px;margin-left:auto;color:var(--cs-accent)}
 .cs-menu .cs-dest.cs-portal{background:var(--cs-tone);gap:8px;margin-bottom:4px;padding-inline:12px;color:var(--cs-accent)}
 .cs-menu .cs-dest.cs-portal>svg:first-child{width:24px;height:24px}
-.cs-menu .cs-portal strong{font-size:17px;letter-spacing:-.04em;font-weight:670}
+.cs-menu .cs-portal strong{font-size:15px;letter-spacing:normal;font-weight:620}
+.cs-menu .cs-portal span{font-size:13px}
 .cs-menu .cs-dest[aria-current]{font-weight:620;color:var(--cs-accent)}
 .cs-menu a.cs-dest[data-highlighted]{outline:none;background:var(--cs-hover);color:var(--cs-accent)}
 .cs-menu a.cs-dest.cs-portal[data-highlighted]{background:color-mix(in srgb,var(--cs-accent) 12%,var(--cs-tone))}
 @media(prefers-reduced-motion:reduce){.cs-switch svg{transition:none;transform:none!important}}
 @media(min-width:1001px) and (max-width:1280px){
-  .kl-bar{grid-template-columns:minmax(186px,1fr) minmax(260px,465px) minmax(max-content,1fr);gap:18px}
+  .kl-bar{gap:18px}
 }
-@media(max-width:440px){.kl-bar .kl-version{display:none}}
+
+/* Keep a direct route to the library even when the course switcher is closed. */
+.cs-trail{display:flex;align-items:center;gap:24px;flex:none}
+.cs-trail .cs-shelf::after{
+  content:"";width:1px;height:20px;position:absolute;inset-inline-end:-12px;
+  top:50%;transform:translateY(-50%);background:currentColor;opacity:.2;pointer-events:none
+}
+a.cs-shelf{
+  display:inline-flex;position:relative;align-items:center;justify-content:center;
+  flex:none;min-height:44px;min-width:44px;padding-inline:4px;
+  font-size:14px;font-weight:540;line-height:1.4;white-space:nowrap;
+  color:inherit;text-decoration:none;letter-spacing:normal;border-radius:10px
+}
+.cs-shelf>svg{width:17px;height:17px;margin-inline-end:4px;color:currentColor}
+.cs-shelf:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(hover:hover){.cs-shelf:hover{background:color-mix(in srgb,currentColor 7%,transparent)}}
+@media(max-width:1100px){
+  .cs-shelf .cs-back-word{display:none}
+  .cs-trail{gap:16px}
+  .cs-trail .cs-shelf::after{inset-inline-end:-8px}
+}
+@media(max-width:480px){
+  a.cs-shelf{padding-inline:0}
+  .cs-trail{gap:12px}
+  .cs-trail .cs-shelf::after{inset-inline-end:-6px;height:16px}
+}
+@media(min-width:676px) and (max-width:1280px){
+  .kl-bar{grid-template-columns:minmax(max-content,1fr) minmax(0,465px) minmax(max-content,1fr)}
+}
+@media(min-width:676px) and (max-width:1100px){
+  .kl-search-launch span span{display:none}
+}
+@media(min-width:676px) and (max-width:725px){
+  .kl-search-launch>span{display:none}
+  .kl-bar .kl-search-launch{padding:0;justify-content:center}
+}
+@media(max-width:510px){.kl-bar .kl-version{display:none}}
+@media(max-width:379px){.kl-bar .kl-brand span{display:none}}
